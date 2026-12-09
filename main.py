@@ -7,7 +7,8 @@ import hmac
 import os
 from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
-import gzip
+import joblib
+import numpy as np
 from typing import Literal
 from xml.parsers.expat import model
 from fastapi import FastAPI, Depends, HTTPException, Query, Request, Response
@@ -56,15 +57,12 @@ ONLINE_WINDOW_MINUTES = 5
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
 
-MODEL_PATH = BASE_DIR / "ml_models" / "rf_stunting_model.json.gz"
+MODEL_PATH = BASE_DIR / "ml_models" / "rf_stunting_model.joblib"
 if not MODEL_PATH.exists():
     raise FileNotFoundError(f"File model tidak ditemukan di {MODEL_PATH}")
 
-with gzip.open(MODEL_PATH, "rt", encoding="utf-8") as f:
-    bundle = json.load(f)
-
-model_trees = bundle["trees"]
-model_classes = bundle["classes"]
+bundle = joblib.load(MODEL_PATH)
+model = bundle["model"]
 gender_map = bundle["gender_map"]
 inv_label_map = bundle["inv_label_map"]
 feature_cols = bundle["feature_cols"]
@@ -184,7 +182,7 @@ def encode_gender(jk: str) -> int:
     raise ValueError(f"Jenis kelamin '{jk}' tidak sesuai gender_map: {list(gender_map.keys())}")
 
 
-def build_feature_vector(umur: int, jk_encoded: int, tinggi_badan: float, berat_badan: float) -> list[float]:
+def build_feature_array(umur: int, jk_encoded: int, tinggi_badan: float, berat_badan: float) -> np.ndarray:
     values = []
     for col in feature_cols:
         c = col.lower()
@@ -198,21 +196,7 @@ def build_feature_vector(umur: int, jk_encoded: int, tinggi_badan: float, berat_
             values.append(float(berat_badan))
         else:
             raise ValueError(f"Kolom fitur '{col}' pada model belum dikenali oleh API")
-    return values
-
-
-def predict_rf_pure(features: list[float]):
-    n_classes = len(model_classes)
-    sums = [0.0] * n_classes
-    for tree in model_trees:
-        node = tree
-        while len(node) == 4:
-            node = node[2] if features[node[0]] <= node[1] else node[3]
-        probs = node[0]
-        for i in range(n_classes):
-            sums[i] += probs[i]
-    best_idx = max(range(n_classes), key=lambda i: sums[i])
-    return model_classes[best_idx]
+    return np.array([values], dtype=float)
 
 
 # --- Skema Request ---
@@ -1024,15 +1008,18 @@ def prediksi_dan_simpan(
         tanggal_str = (data.tanggal_pengukuran or "").strip() or date.today().isoformat()
 
         jk_encoded = encode_gender(anak.jenis_kelamin)
-        X_input = build_feature_vector(
-         umur=data.umur,
-         jk_encoded=jk_encoded,
-         tinggi_badan=data.tinggi_badan,
-         berat_badan=data.berat_badan,
-     )
+        X_input = build_feature_array(
+            umur=data.umur,
+            jk_encoded=jk_encoded,
+            tinggi_badan=data.tinggi_badan,
+            berat_badan=data.berat_badan,
+        )
 
-        raw_pred = predict_rf_pure(X_input)
-        status_gizi = str(inv_label_map.get(str(raw_pred), raw_pred))
+        raw_pred = model.predict(X_input)[0]
+        raw_pred_val = raw_pred.item() if hasattr(raw_pred, "item") else raw_pred
+        status_gizi = str(
+            inv_label_map.get(raw_pred_val, inv_label_map.get(str(raw_pred_val), raw_pred_val))
+        )
 
         keterangan = PERMENKES_MAP.get(status_gizi.lower(), status_gizi)
 

@@ -3,5 +3,4 @@ __pycache__/
 *.pyc
 .env
 SIMPOS.db
-ml_models/*.joblib
 export_model.py
