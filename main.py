@@ -8,7 +8,7 @@ import os
 from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 import joblib
-import pandas as pd
+import numpy as np
 from typing import Literal
 from fastapi import FastAPI, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, RedirectResponse
@@ -181,21 +181,21 @@ def encode_gender(jk: str) -> int:
     raise ValueError(f"Jenis kelamin '{jk}' tidak sesuai gender_map: {list(gender_map.keys())}")
 
 
-def build_feature_df(umur: int, jk_encoded: int, tinggi_badan: float, berat_badan: float) -> pd.DataFrame:
-    row = {}
+def build_feature_df(umur: int, jk_encoded: int, tinggi_badan: float, berat_badan: float) -> np.ndarray:
+    values = []
     for col in feature_cols:
         c = col.lower()
         if "umur" in c or "age" in c:
-            row[col] = umur
+            values.append(umur)
         elif "kelamin" in c or "gender" in c or c == "jk":
-            row[col] = jk_encoded
+            values.append(jk_encoded)
         elif "tinggi" in c or "height" in c or c == "tb":
-            row[col] = tinggi_badan
+            values.append(tinggi_badan)
         elif "berat" in c or "weight" in c or c == "bb":
-            row[col] = berat_badan
+            values.append(berat_badan)
         else:
             raise ValueError(f"Kolom fitur '{col}' pada model belum dikenali oleh API")
-    return pd.DataFrame([row])[feature_cols]
+    return np.array([values], dtype=float)
 
 
 # --- Skema Request ---
