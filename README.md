@@ -53,8 +53,8 @@ web_app-ml/
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/USERNAME_KAMU/NAMA_REPO_KAMU.git
-cd NAMA_REPO_KAMU
+git clone https://github.com/mzrk2004/SIMPOSWebApp.git
+cd SIMPOSWebApp
 ```
 
 ### 2. Buat & Aktifkan Virtual Environment
@@ -83,7 +83,7 @@ DATABASE_URL=sqlite:///./SIMPOS.db
 
 # API Key dari Google AI Studio (https://aistudio.google.com/apikey)
 GEMINI_API_KEY=masukkan_api_key_gemini_anda
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.8-flash
 
 # Kunci acak untuk enkripsi cookie sesi
 SECRET_KEY=ganti_dengan_string_acak_panjang
