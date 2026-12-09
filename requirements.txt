@@ -3,6 +3,6 @@ sqlalchemy
 psycopg[binary]
 python-dotenv
 pydantic
-joblib==VERSI_LOKAL
-scikit-learn==VERSI_LOKAL
+joblib==1.6.0
+scikit-learn==1.9.1
 numpy
