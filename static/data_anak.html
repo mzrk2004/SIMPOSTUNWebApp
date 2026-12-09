@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Data Anak — SIMPOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#F7F9FB] text-[#162D40] relative overflow-x-hidden">
+
+  <!-- Tombol Avatar Pojok Kiri Atas (Pemicu Bilah Kiri) -->
+  <button
+    type="button"
+    id="btnOpenSidebar"
+    aria-label="Buka menu Akun Saya"
+    class="fixed left-[23px] top-[22px] z-30 w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden border border-[#CBE8E0] shadow-sm hover:ring-4 hover:ring-[#008080]/15 active:scale-95 transition cursor-pointer focus:outline-none"
+  >
+    <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+      <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+      <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+      <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+      <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+      <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+      <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+      <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+      <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+      <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+    </svg>
+  </button>
+
+  <!-- Kontainer Utama -->
+  <div class="w-full max-w-[1248px] mx-auto px-4 sm:px-6 xl:px-0 pt-[92px] xl:pt-[48px] pb-14 flex flex-col gap-8">
+
+    <!-- Header Card -->
+    <header class="w-full min-h-[104px] bg-white rounded-[18px] border border-[#DCE5EF] shadow-[0_2px_4px_rgba(15,38,64,0.04)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-[18px]">
+      <div class="flex flex-col gap-[1px]">
+        <h1 class="text-[#008080] text-[32px] sm:text-[36px] font-bold leading-[1.35]">SIMPOS</h1>
+        <p class="text-[#64748B] text-[15px] font-normal leading-[21.75px]">
+          Sistem Pemantauan Tumbuh Kembang Anak
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 self-start sm:self-center">
+        <a
+          href="/dashboard"
+          class="h-[44px] px-4 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] inline-flex items-center justify-center gap-2 text-[#008080] text-[14px] font-semibold leading-[20.3px] transition"
+        >
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#008080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9.5 21v-6h5v6" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <div class="h-[44px] px-5 bg-[#EFFAF8] rounded-[9px] inline-flex items-center">
+          <span class="text-[#008080] text-[14px] font-semibold leading-[20.3px]">Kelola Data Anak</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Halaman Kelola Data Anak -->
+    <main class="w-full flex flex-col gap-5">
+
+      <!-- Card Sub-Header & Tombol Kembali -->
+      <section class="w-full px-6 py-5 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col items-start gap-4">
+        <button
+          type="button"
+          id="btnKembali"
+          class="h-[40px] px-3 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] inline-flex items-center justify-center gap-2 text-[#008080] text-[14px] font-semibold leading-[20.3px] transition cursor-pointer"
+        >
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#008080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Kembali</span>
+        </button>
+
+        <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-[#008080] text-[22px] sm:text-[24px] font-bold leading-[34px]">
+              SIMPOS — Input Data Balita
+            </h2>
+            <p class="text-[#64748B] text-[14px] font-normal leading-[20px]">
+              Klasifikasi status gizi otomatis sesuai Permenkes No. 2 Tahun 2020 dan pencatatan ke database.
+            </p>
+          </div>
+          <div class="px-3 py-1.5 bg-[#F0FDFA] rounded-full border border-[#99E7DB] inline-flex items-center gap-2 self-start sm:self-center shrink-0">
+            <span class="w-2 h-2 rounded-full bg-[#008080]"></span>
+            <span class="text-[#008080] text-[12px] font-medium leading-[17px]">Model ML Aktif</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAHAP 1: CARI / TAMBAH DATA ANAK BARU + TABEL DAFTAR ANAK           -->
+      <!-- =================================================================== -->
+      <div id="stepSelectChild" class="w-full flex flex-col gap-5">
+
+        <!-- Kartu Total Anak Terdaftar -->
+        <section class="w-full p-4 bg-white rounded-[12px] border border-[#DCE5EF] flex flex-col gap-1">
+          <span class="text-[#64748B] text-[12px] font-normal leading-[17px]">Total Anak yang Terdaftar</span>
+          <span id="statTotalAnak" class="text-[#0F2942] text-[24px] font-bold leading-[34px]">0</span>
+        </section>
+
+        <!-- Form Pencarian & Tambah Anak Baru -->
+        <section class="w-full p-6 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col gap-3">
+          <h3 class="text-[#0F2942] text-[18px] font-medium leading-[25px]">Form Pengukuran Balita</h3>
+
+          <div class="w-full flex flex-col gap-1">
+            <label for="cariNama" class="text-[#0F2942] text-[14px] font-medium leading-[20px]">Nama Balita</label>
+            <input
+              type="text"
+              id="cariNama"
+              placeholder="Contoh: Budi Santoso"
+              class="w-full h-[40px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] placeholder-[#8290A3] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+            />
+          </div>
+
+          <div class="w-full flex flex-col gap-1">
+            <label for="cariJK" class="text-[#0F2942] text-[14px] font-medium leading-[20px]">Jenis Kelamin</label>
+            <select
+              id="cariJK"
+              class="w-full h-[40px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+            >
+              <option value="">-- Pilih Jenis Kelamin --</option>
+              <option value="laki-laki">Laki-laki</option>
+              <option value="perempuan">Perempuan</option>
+            </select>
+          </div>
+
+          <!-- Pesan Notifikasi Cari / Tambah -->
+          <div
+            id="childAlert"
+            class="hidden w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium"
+          ></div>
+
+          <!-- Dua Tombol Aksi Utama -->
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <button
+              type="button"
+              id="btnCariAnak"
+              class="h-[44px] bg-[#0D9488] hover:bg-[#0B7C72] disabled:bg-slate-400 rounded-[8px] text-white text-[15px] font-semibold leading-[21px] flex items-center justify-center transition cursor-pointer"
+            >
+              Cari Data Anak
+            </button>
+            <button
+              type="button"
+              id="btnTambahAnak"
+              class="h-[44px] bg-[#0D9488] hover:bg-[#0B7C72] disabled:bg-slate-400 rounded-[8px] text-white text-[15px] font-semibold leading-[21px] flex items-center justify-center transition cursor-pointer"
+            >
+              Tambah Data Anak Baru
+            </button>
+          </div>
+        </section>
+
+        <!-- Tabel Daftar Anak Terdaftar -->
+        <section id="sectionDaftarAnak" class="w-full p-6 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col gap-4">
+          <div class="w-full flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="text-[#0F2942] text-[18px] font-medium leading-[25px]">Daftar Anak Terdaftar</h3>
+              <span
+                id="searchBadge"
+                class="hidden px-2.5 py-0.5 rounded-full bg-[#EFFAF8] border border-[#99E7DB] text-[#008080] text-[12px] font-medium"
+              ></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="btnTampilkanSemua"
+                class="hidden text-[#008080] hover:underline text-[12px] font-semibold leading-[17px] cursor-pointer"
+              >
+                Tampilkan Semua
+              </button>
+              <button
+                type="button"
+                id="btnMuatDaftarAnak"
+                class="text-[#008080] hover:underline text-[12px] font-medium leading-[17px] cursor-pointer"
+              >
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F1F5F9] text-[#64748B] text-[11px] font-semibold uppercase tracking-wide">
+                  <th class="h-[36px] px-3 w-[60px] whitespace-nowrap">NO</th>
+                  <th class="h-[36px] px-3 whitespace-nowrap">NAMA BALITA</th>
+                  <th class="h-[36px] px-3 whitespace-nowrap">JENIS KELAMIN</th>
+                  <th class="h-[36px] px-3 text-right whitespace-nowrap">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="tabelDaftarAnak" class="divide-y divide-[#DCE5EF] text-[14px] text-[#0F2942]">
+                <tr>
+                  <td colspan="4" class="text-center py-6 text-[#64748B] text-[13px]">
+                    Memuat daftar anak...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAHAP 2: GRAFIK KIA + FORM PENGUKURAN + RIWAYAT ANAK TERPILIH       -->
+      <!-- =================================================================== -->
+      <div id="stepMeasureChild" class="hidden w-full flex flex-col gap-5">
+
+        <!-- Grafik Pertumbuhan KIA (TB/U 0-60 Bulan) -->
+        <section class="w-full p-6 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[#0F2942] text-[18px] font-semibold leading-[25px]">
+                Grafik Pertumbuhan KIA — Panjang / Tinggi Badan menurut Umur (0–60 Bulan)
+              </h3>
+              <p id="kiaChartSubtitle" class="text-[#64748B] text-[13px] mt-0.5">
+                Kurva referensi Permenkes No. 2 Tahun 2020 (WHO)
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[12px] text-[#64748B]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#BFDBFE] border border-[#60A5FA]"></span>Tinggi (&gt;+3 SD)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#A7F3D0] border border-[#10B981]"></span>Normal (-2 s.d. +3 SD)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#FDE68A] border border-[#F59E0B]"></span>Pendek (-3 s.d. &lt;-2 SD)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#FECACA] border border-[#EF4444]"></span>Sangat Pendek (&lt;-3 SD)
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[320px] sm:h-[360px]">
+            <canvas id="kiaGrowthChart"></canvas>
+          </div>
+        </section>
+
+        <!-- Form Pengukuran Balita -->
+        <section class="w-full p-6 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col gap-3">
+          <h3 class="text-[#0F2942] text-[18px] font-medium leading-[25px]">Form Pengukuran Balita</h3>
+
+          <!-- Identitas Anak Terpilih -->
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 py-2 px-3.5 rounded-[10px] bg-[#F7F9FB] border border-[#DCE5EF]">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-[#64748B] text-[12px] font-medium">Nama Balita</span>
+              <span id="selectedNama" class="text-[#0F2942] text-[15px] font-semibold leading-[21px]">-</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-[#64748B] text-[12px] font-medium">Jenis Kelamin</span>
+              <span id="selectedJK" class="text-[#0F2942] text-[15px] font-semibold leading-[21px] capitalize">-</span>
+            </div>
+          </div>
+
+          <form id="formPengukuran" class="w-full flex flex-col gap-3">
+            <!-- Tanggal Pengukuran & Umur -->
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1">
+                <label for="tanggalPengukuran" class="text-[#0F2942] text-[14px] font-medium leading-[20px]">
+                  Tanggal Pengukuran
+                </label>
+                <input
+                  type="date"
+                  id="tanggalPengukuran"
+                  required
+                  class="w-full h-[40px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+                />
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="umur" class="text-[#0F2942] text-[14px] font-medium leading-[20px]">
+                  Umur (0–60 bulan)
+                </label>
+                <input
+                  type="number"
+                  id="umur"
+                  min="0"
+                  max="60"
+                  required
+                  placeholder="Contoh: 24"
+                  class="w-full h-[40px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] placeholder-[#8290A3] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Tinggi Badan & Berat Badan -->
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1">
+                <label for="tinggiBadan" class="text-[#0F2942] text-[14px] font-medium leading-[20px]">
+                  Tinggi / Panjang Badan (cm)
+                </label>
+                <input
+                  type="number"
+                  step="0.1"
+                  id="tinggiBadan"
+                  min="21"
+                  max="150"
+                  required
+                  placeholder="Contoh: 82.5"
+                  class="w-full h-[40px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] placeholder-[#8290A3] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+                />
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="beratBadan" class="text-[#0F2942] text-[14px] font-medium leading-[20px]">
+                  Berat Badan (kg)
+                </label>
+                <input
+                  type="number"
+                  step="0.1"
+                  id="beratBadan"
+                  min="1.1"
+                  max="50"
+                  required
+                  placeholder="Contoh: 11.2"
+                  class="w-full h-[40px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] placeholder-[#8290A3] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Tombol Analisis & Simpan -->
+            <button
+              type="submit"
+              id="btnAnalisis"
+              class="w-full h-[44px] mt-1 bg-[#0D9488] hover:bg-[#0B7C72] disabled:bg-slate-400 rounded-[8px] text-white text-[15px] font-semibold leading-[21px] flex items-center justify-center transition cursor-pointer"
+            >
+              Analisis Status Gizi &amp; Simpan Data
+            </button>
+          </form>
+
+          <!-- Kotak Hasil Klasifikasi ML -->
+          <div id="hasilBox" class="hidden mt-3 p-4 rounded-[12px] border">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider opacity-80">
+                Hasil Klasifikasi Machine Learning
+              </span>
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/80">
+                Tersimpan di Database
+              </span>
+            </div>
+            <p id="hasilStatus" class="text-[24px] font-bold uppercase mt-1"></p>
+            <p id="hasilKeterangan" class="text-[13px] font-medium mt-0.5"></p>
+            <p id="hasilDetail" class="text-[12px] mt-1.5 opacity-80"></p>
+          </div>
+          <!-- Kotak Implikasi Lanjutan & Rekomendasi Dokter (AI) -->
+          <div id="aiBox" class="hidden mt-3 p-5 rounded-[12px] border border-[#DCE5EF] bg-[#F7FCFB] flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-[8px] bg-[#008080] text-white flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="text-[#0F2942] text-[15px] font-semibold leading-tight">
+                    Implikasi Lanjutan &amp; Saran Medis (AI)
+                  </h4>
+                  <p id="aiMetaInfo" class="text-[#64748B] text-[12px]">
+                    Rekomendasi berbasis Permenkes No. 2 Tahun 2020 &amp; Pedoman KIA
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="aiPriorityBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold"></span>
+                <button
+                  type="button"
+                  id="btnRegenAI"
+                  class="hidden h-[32px] px-3 bg-white hover:bg-[#EFFAF8] rounded-[8px] border border-[#DCE5EF] text-[#008080] text-[12px] font-semibold transition cursor-pointer"
+                >
+                  Buat Ulang
+                </button>
+              </div>
+            </div>
+
+            <!-- Status Loading -->
+            <div id="aiLoading" class="hidden py-4 flex items-center gap-3 text-[13px] text-[#008080] font-medium">
+              <span class="w-4 h-4 border-2 border-[#008080] border-t-transparent rounded-full animate-spin shrink-0"></span>
+              <span>Menyusun analisis implikasi lanjutan &amp; rekomendasi dokter dengan AI...</span>
+            </div>
+
+            <!-- Status Error -->
+            <div id="aiError" class="hidden p-3.5 rounded-[8px] bg-red-50 border border-red-200 text-red-700 text-[13px] flex flex-wrap items-center justify-between gap-2">
+              <span id="aiErrorText">Gagal memuat rekomendasi AI.</span>
+              <button
+                type="button"
+                id="btnRetryAI"
+                class="px-3 py-1 bg-white rounded-[6px] border border-red-200 text-red-700 text-[12px] font-semibold hover:bg-red-100 cursor-pointer"
+              >
+                Coba Lagi
+              </button>
+            </div>
+
+            <!-- Konten Hasil AI -->
+            <div id="aiContent" class="hidden flex flex-col gap-3.5 text-[13px] text-[#162D40]">
+              <div class="p-3.5 rounded-[10px] bg-white border border-[#DCE5EF]">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-[#008080] mb-1">Ringkasan Klinis</p>
+                <p id="aiRingkasan" class="leading-[20px]"></p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="p-3.5 rounded-[10px] bg-white border border-[#DCE5EF]">
+                  <p class="text-[11px] font-semibold uppercase tracking-wide text-[#008080] mb-1.5">Tindak Lanjut Kader &amp; Orang Tua</p>
+                  <ul id="aiTindakan" class="list-disc pl-4 space-y-1 text-[#334155]"></ul>
+                </div>
+
+                <div class="p-3.5 rounded-[10px] bg-white border border-[#DCE5EF]">
+                  <p class="text-[11px] font-semibold uppercase tracking-wide text-[#008080] mb-1.5">Saran Gizi &amp; Perawatan Harian</p>
+                  <ul id="aiGizi" class="list-disc pl-4 space-y-1 text-[#334155]"></ul>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-[10px] bg-[#FFF8F6] border border-[#FECACA]">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-[#B42318] mb-1.5">Tanda Bahaya (Segera Rujuk ke Dokter / Puskesmas)</p>
+                <ul id="aiTandaBahaya" class="list-disc pl-4 space-y-1 text-[#7F1D1D]"></ul>
+              </div>
+
+              <p id="aiDisclaimer" class="text-[11px] text-[#64748B] italic"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabel Riwayat Pemeriksaan Balita -->
+        <section class="w-full p-6 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col gap-4">
+          <div class="w-full flex items-center justify-between gap-4">
+            <h3 class="text-[#0F2942] text-[18px] font-medium leading-[25px]">Riwayat Pemeriksaan Balita</h3>
+            <button
+              type="button"
+              id="btnMuatUlang"
+              class="text-[#008080] hover:underline text-[12px] font-medium leading-[17px] cursor-pointer"
+            >
+              Muat Ulang
+            </button>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F1F5F9] text-[#64748B] text-[11px] font-semibold uppercase tracking-wide">
+                  <th class="h-[36px] px-3 whitespace-nowrap">TANGGAL</th>
+                  <th class="h-[36px] px-3 whitespace-nowrap">UMUR (BLN)</th>
+                  <th class="h-[36px] px-3 whitespace-nowrap">TB (CM)</th>
+                  <th class="h-[36px] px-3 whitespace-nowrap">BB (KG)</th>
+                  <th class="h-[36px] px-3 whitespace-nowrap">STATUS GIZI</th>
+                  <th class="h-[36px] px-3 text-right whitespace-nowrap">SARAN AI</th>
+                </tr>
+              </thead>
+              <tbody id="tabelRiwayat" class="divide-y divide-[#DCE5EF] text-[13px] text-[#0F2942]">
+                <tr>
+                  <td colspan="6" class="text-center py-6 text-[#64748B]">
+                    Belum ada riwayat pengukuran untuk anak ini.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Edit Data Anak -->
+  <div
+    id="modalEditAnak"
+    class="hidden fixed inset-0 z-50 bg-[#162D40]/[0.35] flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-[460px] bg-white rounded-[18px] border border-[#DCE5EF] shadow-xl p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-[#008080] text-[20px] font-bold">Edit Data Anak</h3>
+        <button
+          type="button"
+          id="btnCloseEditModal"
+          aria-label="Tutup modal edit"
+          class="w-[34px] h-[34px] bg-[#F7F9FB] hover:bg-[#EBF0F5] rounded-[8px] flex items-center justify-center text-[#64748B] text-[22px] leading-none cursor-pointer"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="formEditAnak" class="flex flex-col gap-4">
+        <input type="hidden" id="editAnakId" />
+
+        <div class="flex flex-col gap-1">
+          <label for="editNama" class="text-[#0F2942] text-[14px] font-medium">Nama Balita</label>
+          <input
+            type="text"
+            id="editNama"
+            required
+            class="w-full h-[42px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="editJK" class="text-[#0F2942] text-[14px] font-medium">Jenis Kelamin</label>
+          <select
+            id="editJK"
+            required
+            class="w-full h-[42px] px-3 bg-white rounded-[8px] border border-[#C7D4E4] text-[15px] text-[#0F2942] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+          >
+            <option value="laki-laki">Laki-laki</option>
+            <option value="perempuan">Perempuan</option>
+          </select>
+        </div>
+
+        <div
+          id="editAlert"
+          class="hidden w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium bg-red-50 border border-red-200 text-red-600"
+        ></div>
+
+        <div class="flex items-center justify-end gap-3 pt-1">
+          <button
+            type="button"
+            id="btnBatalEdit"
+            class="h-[42px] px-4 bg-white hover:bg-[#F7F9FB] rounded-[8px] border border-[#DCE5EF] text-[#64748B] text-[14px] font-semibold transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="btnSimpanEdit"
+            class="h-[42px] px-5 bg-[#0D9488] hover:bg-[#0B7C72] disabled:bg-slate-400 rounded-[8px] text-white text-[14px] font-semibold transition cursor-pointer"
+          >
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backdrop Gelap Bilah Kiri -->
+  <div
+    id="sidebarBackdrop"
+    class="fixed inset-0 z-40 bg-[#162D40]/[0.18] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- Bilah Kiri (Slide-out Drawer) -->
+  <aside
+    id="sidebarDrawer"
+    aria-hidden="true"
+    class="fixed top-0 left-0 z-50 h-full w-[336px] max-w-[86vw] bg-white p-6 shadow-[6px_0_24px_rgba(15,38,64,0.12)] flex flex-col gap-7 -translate-x-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-full flex items-center gap-3">
+      <h2 class="flex-1 text-[#008080] text-[22px] font-bold leading-[31.9px]">Akun Saya</h2>
+      <button
+        type="button"
+        id="btnCloseSidebar"
+        aria-label="Tutup menu Akun Saya"
+        class="w-[36px] h-[36px] bg-[#F7F9FB] hover:bg-[#EBF0F5] rounded-[8px] flex items-center justify-center text-[#64748B] text-[26px] leading-none transition cursor-pointer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="w-full pt-2 pb-1 flex items-center gap-[14px]">
+      <div class="w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden shrink-0">
+        <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+          <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+          <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+          <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+          <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+          <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+          <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+          <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+          <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+          <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0 flex flex-col gap-[3px]">
+        <p id="sidebarName" class="text-[#162D40] text-[18px] font-semibold leading-[26.1px] truncate">...</p>
+        <p class="text-[#64748B] text-[13px] font-medium leading-[18.85px]">SIMPOS</p>
+      </div>
+    </div>
+
+    <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+    <nav class="w-full flex flex-col gap-3">
+      <a
+        href="/pengaturan-akun"
+        class="w-full p-4 bg-[#EFFAF8] hover:bg-[#DCF3ED] rounded-[10px] flex items-center gap-3 transition"
+      >
+        <span class="flex-1 text-[#008080] text-[16px] font-semibold leading-[23.2px]">Pengaturan Akun</span>
+        <span class="text-[#008080] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </a>
+
+      <button
+        type="button"
+        id="btnLogout"
+        class="w-full p-4 bg-[#FFF3F2] hover:bg-[#FFE3E1] rounded-[10px] flex items-center gap-3 text-left transition cursor-pointer"
+      >
+        <span class="flex-1 text-[#B42318] text-[16px] font-semibold leading-[23.2px]">Keluar</span>
+        <span class="text-[#B42318] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </button>
+    </nav>
+  </aside>
+
+  <script>
+    // Cegah tampilan lama dari cache saat Back/Forward
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    // --- State Global ---
+    let selectedChild = null;
+    let kiaChart = null;
+    let anakById = new Map();
+    let isSearchActive = false;
+
+    // --- Referensi Elemen ---
+    const btnOpenSidebar = document.getElementById("btnOpenSidebar");
+    const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+    const sidebarDrawer = document.getElementById("sidebarDrawer");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarName = document.getElementById("sidebarName");
+    const btnLogout = document.getElementById("btnLogout");
+
+    const btnKembali = document.getElementById("btnKembali");
+    const stepSelectChild = document.getElementById("stepSelectChild");
+    const stepMeasureChild = document.getElementById("stepMeasureChild");
+
+    const statTotalAnak = document.getElementById("statTotalAnak");
+    const cariNama = document.getElementById("cariNama");
+    const cariJK = document.getElementById("cariJK");
+    const childAlert = document.getElementById("childAlert");
+    const btnCariAnak = document.getElementById("btnCariAnak");
+    const btnTambahAnak = document.getElementById("btnTambahAnak");
+
+    const sectionDaftarAnak = document.getElementById("sectionDaftarAnak");
+    const tabelDaftarAnak = document.getElementById("tabelDaftarAnak");
+    const searchBadge = document.getElementById("searchBadge");
+    const btnTampilkanSemua = document.getElementById("btnTampilkanSemua");
+    const btnMuatDaftarAnak = document.getElementById("btnMuatDaftarAnak");
+
+    const modalEditAnak = document.getElementById("modalEditAnak");
+    const btnCloseEditModal = document.getElementById("btnCloseEditModal");
+    const btnBatalEdit = document.getElementById("btnBatalEdit");
+    const formEditAnak = document.getElementById("formEditAnak");
+    const editAnakId = document.getElementById("editAnakId");
+    const editNama = document.getElementById("editNama");
+    const editJK = document.getElementById("editJK");
+    const editAlert = document.getElementById("editAlert");
+    const btnSimpanEdit = document.getElementById("btnSimpanEdit");
+
+    const selectedNama = document.getElementById("selectedNama");
+    const selectedJK = document.getElementById("selectedJK");
+    const kiaChartSubtitle = document.getElementById("kiaChartSubtitle");
+    const formPengukuran = document.getElementById("formPengukuran");
+    const inputTanggal = document.getElementById("tanggalPengukuran");
+    const inputUmur = document.getElementById("umur");
+    const inputTinggi = document.getElementById("tinggiBadan");
+    const inputBerat = document.getElementById("beratBadan");
+    const btnAnalisis = document.getElementById("btnAnalisis");
+    const hasilBox = document.getElementById("hasilBox");
+    const hasilStatus = document.getElementById("hasilStatus");
+    const hasilKeterangan = document.getElementById("hasilKeterangan");
+    const hasilDetail = document.getElementById("hasilDetail");
+    const tabelRiwayat = document.getElementById("tabelRiwayat");
+    const btnMuatUlang = document.getElementById("btnMuatUlang");
+    let activeAiRecordId = null;
+    const aiBox = document.getElementById("aiBox");
+    const aiMetaInfo = document.getElementById("aiMetaInfo");
+    const aiPriorityBadge = document.getElementById("aiPriorityBadge");
+    const btnRegenAI = document.getElementById("btnRegenAI");
+    const aiLoading = document.getElementById("aiLoading");
+    const aiError = document.getElementById("aiError");
+    const aiErrorText = document.getElementById("aiErrorText");
+    const btnRetryAI = document.getElementById("btnRetryAI");
+    const aiContent = document.getElementById("aiContent");
+    const aiRingkasan = document.getElementById("aiRingkasan");
+    const aiTindakan = document.getElementById("aiTindakan");
+    const aiGizi = document.getElementById("aiGizi");
+    const aiTandaBahaya = document.getElementById("aiTandaBahaya");
+    const aiDisclaimer = document.getElementById("aiDisclaimer");
+
+    function getPriorityStyle(priority) {
+      const p = (priority || "").toLowerCase();
+      if (p.includes("rujuk")) return "bg-[#FEE2E2] text-[#D92D20]";
+      if (p.includes("pantau")) return "bg-[#FEF3C7] text-[#B45309]";
+      return "bg-[#D1FAE5] text-[#008080]";
+    }
+
+    function renderBulletList(el, items) {
+      const arr = Array.isArray(items) && items.length > 0 ? items : ["-"];
+      el.innerHTML = arr.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    }
+
+    async function fetchAiRecommendation(recordId, { force = false, scrollToBox = false } = {}) {
+      activeAiRecordId = recordId;
+      aiBox.classList.remove("hidden");
+      aiLoading.classList.remove("hidden");
+      aiError.classList.add("hidden");
+      aiContent.classList.add("hidden");
+      aiPriorityBadge.classList.add("hidden");
+      btnRegenAI.classList.add("hidden");
+
+      if (scrollToBox) {
+        aiBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      try {
+        const res = await fetch(`/api/rekomendasi-ai/${recordId}?force=${force}`, {
+          method: "POST",
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.detail || "Gagal menghasilkan rekomendasi AI.");
+        }
+
+        const r = data.rekomendasi;
+        aiRingkasan.textContent = r.ringkasan_klinis || "-";
+        renderBulletList(aiTindakan, r.tindakan_segera);
+        renderBulletList(aiGizi, r.saran_gizi_harian);
+        renderBulletList(aiTandaBahaya, r.tanda_bahaya);
+        aiDisclaimer.textContent =
+          r.catatan_medis ||
+          "Rekomendasi ini dihasilkan oleh AI sebagai pendampingan awal dan bukan pengganti pemeriksaan langsung dokter.";
+
+        const priority = r.tingkat_prioritas || "Perlu Pemantauan";
+        aiPriorityBadge.textContent = priority;
+        aiPriorityBadge.className = `px-2.5 py-1 rounded-full text-[11px] font-semibold ${getPriorityStyle(priority)}`;
+
+        aiMetaInfo.textContent = data.cached
+          ? "Saran tersimpan di database · Permenkes No. 2 Tahun 2020"
+          : "Baru dihasilkan oleh AI · Tersimpan di database";
+
+        aiLoading.classList.add("hidden");
+        aiContent.classList.remove("hidden");
+        btnRegenAI.classList.remove("hidden");
+        await loadRiwayatAnak();
+      } catch (err) {
+        aiLoading.classList.add("hidden");
+        aiErrorText.textContent = err.message;
+        aiError.classList.remove("hidden");
+      }
+    }
+
+    btnRetryAI.addEventListener("click", () => {
+      if (activeAiRecordId) fetchAiRecommendation(activeAiRecordId, { force: false });
+    });
+
+    btnRegenAI.addEventListener("click", () => {
+      if (activeAiRecordId) fetchAiRecommendation(activeAiRecordId, { force: true });
+    });
+
+    // --- Referensi Kurva Pertumbuhan KIA (WHO / Permenkes No. 2 Tahun 2020) ---
+    const KIA_MONTHS = [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60];
+    const KIA_REF = {
+      "laki-laki": {
+        sd_minus3: [44.2, 61.2, 68.6, 74.0, 78.0, 81.4, 85.0, 88.0, 90.7, 93.4, 96.1],
+        sd_minus2: [46.1, 63.3, 71.0, 76.9, 81.0, 85.1, 88.7, 91.9, 94.9, 97.8, 100.7],
+        median:    [49.9, 67.6, 75.7, 82.3, 87.1, 91.9, 96.1, 99.9, 103.3, 106.7, 110.0],
+        sd_plus3:  [55.6, 74.0, 82.9, 90.4, 96.3, 102.1, 107.2, 111.7, 115.9, 119.9, 123.9],
+      },
+      "perempuan": {
+        sd_minus3: [43.6, 58.9, 66.3, 72.0, 76.0, 79.9, 83.6, 86.8, 89.8, 92.6, 95.2],
+        sd_minus2: [45.4, 61.2, 68.9, 74.9, 79.3, 83.6, 87.4, 90.9, 94.1, 97.1, 99.9],
+        median:    [49.1, 65.7, 74.0, 80.7, 85.7, 90.7, 95.1, 99.0, 102.7, 106.2, 109.4],
+        sd_plus3:  [54.7, 72.5, 81.7, 89.4, 95.4, 101.3, 106.5, 111.2, 115.7, 119.9, 123.7],
+      },
+    };
+
+    // --- Helper ---
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    function showChildAlert(message, type = "error") {
+      childAlert.textContent = message;
+      childAlert.className =
+        type === "error"
+          ? "w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium bg-red-50 border border-red-200 text-red-600"
+          : "w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium bg-emerald-50 border border-emerald-200 text-emerald-700";
+    }
+
+    function hideChildAlert() {
+      childAlert.classList.add("hidden");
+    }
+
+    function getStatusBoxStyle(status) {
+      const s = (status || "").toLowerCase();
+      if (s.includes("severe")) return "bg-[#FEF2F2] text-[#D92D20] border-[#FECACA]";
+      if (s.includes("stunted")) return "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]";
+      if (s.includes("tinggi")) return "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]";
+      return "bg-[#ECFDF5] text-[#008080] border-[#A7F3D0]";
+    }
+
+    function getBadgeStyle(status) {
+      const s = (status || "").toLowerCase();
+      if (s.includes("severe")) return "bg-[#FEE2E2] text-[#D92D20]";
+      if (s.includes("stunted")) return "bg-[#FEF3C7] text-[#B45309]";
+      if (s.includes("tinggi")) return "bg-[#DBEAFE] text-[#1D4ED8]";
+      return "bg-[#D1FAE5] text-[#008080]";
+    }
+
+    // --- Bilah Kiri ---
+    function openSidebar() {
+      sidebarDrawer.classList.remove("-translate-x-full");
+      sidebarDrawer.classList.add("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "false");
+      sidebarBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.add("opacity-100", "pointer-events-auto");
+    }
+
+    function closeSidebar() {
+      sidebarDrawer.classList.add("-translate-x-full");
+      sidebarDrawer.classList.remove("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "true");
+      sidebarBackdrop.classList.add("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+    }
+
+    btnOpenSidebar.addEventListener("click", openSidebar);
+    btnCloseSidebar.addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSidebar();
+        closeEditModal();
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.replace("/login");
+    });
+
+    // --- Navigasi Tombol Kembali ---
+    btnKembali.addEventListener("click", () => {
+      if (selectedChild) {
+        selectedChild = null;
+        stepMeasureChild.classList.add("hidden");
+        stepSelectChild.classList.remove("hidden");
+        hasilBox.classList.add("hidden");
+        aiBox.classList.add("hidden");
+        hideChildAlert();
+        loadAnakStats();
+        loadDaftarAnak();
+      } else {
+        window.location.href = "/dashboard";
+      }
+    });
+
+    // --- Muat Profil Pengguna & Statistik Anak ---
+    async function loadUserProfile() {
+      const res = await fetch("/api/me");
+      if (res.status === 401) {
+        window.location.replace("/login");
+        return;
+      }
+      const user = await res.json();
+      sidebarName.textContent = user.nama_lengkap || (user.role === "admin" ? "Admin" : user.username);
+    }
+
+    async function loadAnakStats() {
+      try {
+        const res = await fetch("/api/anak/stats");
+        if (res.ok) {
+          const data = await res.json();
+          statTotalAnak.textContent = data.total_anak;
+        }
+      } catch (err) {
+        statTotalAnak.textContent = "-";
+      }
+    }
+
+    // --- Render Tabel Daftar Anak Terdaftar ---
+    function renderDaftarAnak(list, { highlightIds = new Set(), isSearch = false } = {}) {
+      isSearchActive = isSearch;
+      anakById.clear();
+      list.forEach((item) => anakById.set(item.id, item));
+
+      if (isSearch) {
+        searchBadge.textContent = `Hasil Pencarian (${list.length})`;
+        searchBadge.classList.remove("hidden");
+        btnTampilkanSemua.classList.remove("hidden");
+      } else {
+        searchBadge.classList.add("hidden");
+        btnTampilkanSemua.classList.add("hidden");
+      }
+
+      if (list.length === 0) {
+        tabelDaftarAnak.innerHTML = `
+          <tr>
+            <td colspan="4" class="text-center py-6 text-[#64748B] text-[13px]">
+              Belum ada anak yang terdaftar.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tabelDaftarAnak.innerHTML = list
+        .map((anak, idx) => {
+          const isHighlighted = highlightIds.has(anak.id);
+          const rowClass = isHighlighted
+            ? "bg-[#EFFAF8] ring-1 ring-inset ring-[#99E7DB] transition-colors"
+            : "hover:bg-[#F7F9FB] transition-colors";
+          const jkLabel = anak.jenis_kelamin === "laki-laki" ? "Laki-laki" : "Perempuan";
+
+          return `
+            <tr data-anak-row="${anak.id}" class="${rowClass}">
+              <td class="py-3 px-3 text-[#64748B] text-[13px]">${idx + 1}</td>
+              <td class="py-3 px-3 font-semibold text-[#0F2942]">${escapeHtml(anak.nama)}</td>
+              <td class="py-3 px-3 text-[#64748B] text-[13px]">${jkLabel}</td>
+              <td class="py-3 px-3">
+                <div class="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    data-action="edit"
+                    data-id="${anak.id}"
+                    class="h-[34px] px-3.5 bg-white hover:bg-[#EFFAF8] rounded-[8px] border border-[#DCE5EF] text-[#008080] text-[13px] font-semibold transition cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    data-action="ukur"
+                    data-id="${anak.id}"
+                    class="h-[34px] px-3.5 bg-[#0D9488] hover:bg-[#0B7C72] rounded-[8px] text-white text-[13px] font-semibold transition cursor-pointer whitespace-nowrap"
+                  >
+                    Mulai Pengukuran
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadDaftarAnak(highlightId = null) {
+      tabelDaftarAnak.innerHTML = `
+        <tr>
+          <td colspan="4" class="text-center py-6 text-[#64748B] text-[13px]">Memuat daftar anak...</td>
+        </tr>
+      `;
+      try {
+        const res = await fetch("/api/anak");
+        if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        const data = await res.json();
+        const highlightIds = highlightId ? new Set([highlightId]) : new Set();
+        renderDaftarAnak(data, { highlightIds, isSearch: false });
+      } catch (err) {
+        tabelDaftarAnak.innerHTML = `
+          <tr>
+            <td colspan="4" class="text-center py-6 text-red-500 text-[13px]">Gagal memuat daftar anak.</td>
+          </tr>
+        `;
+      }
+    }
+
+    // Delegasi klik tombol Edit & Mulai Pengukuran di tabel daftar anak
+    tabelDaftarAnak.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const child = anakById.get(id);
+      if (!child) return;
+
+      if (btn.dataset.action === "edit") {
+        openEditModal(child);
+      } else if (btn.dataset.action === "ukur") {
+        enterMeasureStep(child);
+      }
+    });
+
+    // --- Modal Edit Anak ---
+    function openEditModal(child) {
+      editAnakId.value = child.id;
+      editNama.value = child.nama;
+      editJK.value = child.jenis_kelamin;
+      editAlert.classList.add("hidden");
+      modalEditAnak.classList.remove("hidden");
+      editNama.focus();
+    }
+
+    function closeEditModal() {
+      modalEditAnak.classList.add("hidden");
+    }
+
+    btnCloseEditModal.addEventListener("click", closeEditModal);
+    btnBatalEdit.addEventListener("click", closeEditModal);
+    modalEditAnak.addEventListener("click", (e) => {
+      if (e.target === modalEditAnak) closeEditModal();
+    });
+
+    formEditAnak.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      editAlert.classList.add("hidden");
+
+      const id = Number(editAnakId.value);
+      const nama = editNama.value.trim();
+      const jk = editJK.value;
+
+      if (!nama || !jk) {
+        editAlert.textContent = "Nama balita dan jenis kelamin wajib diisi.";
+        editAlert.classList.remove("hidden");
+        return;
+      }
+
+      btnSimpanEdit.disabled = true;
+      btnSimpanEdit.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch(`/api/anak/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nama, jenis_kelamin: jk }),
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          editAlert.textContent = result.detail || "Gagal menyimpan perubahan.";
+          editAlert.classList.remove("hidden");
+          return;
+        }
+
+        closeEditModal();
+        showChildAlert(`Data anak berhasil diperbarui menjadi "${result.nama}".`, "success");
+        await loadAnakStats();
+        await loadDaftarAnak(result.id);
+      } catch (err) {
+        editAlert.textContent = "Tidak dapat terhubung ke server.";
+        editAlert.classList.remove("hidden");
+      } finally {
+        btnSimpanEdit.disabled = false;
+        btnSimpanEdit.textContent = "Simpan Perubahan";
+      }
+    });
+
+    // --- Aksi Tahap 1: Cari Data Anak (Arahkan ke baris anak di tabel) ---
+    [cariNama, cariJK].forEach((el) =>
+      el.addEventListener("input", () => {
+        hideChildAlert();
+      })
+    );
+
+    btnCariAnak.addEventListener("click", async () => {
+      hideChildAlert();
+
+      const nama = cariNama.value.trim();
+      const jk = cariJK.value;
+
+      if (!nama && !jk) {
+        showChildAlert("Masukkan nama balita atau pilih jenis kelamin terlebih dahulu.");
+        return;
+      }
+
+      btnCariAnak.disabled = true;
+      btnCariAnak.textContent = "Mencari...";
+
+      try {
+        const params = new URLSearchParams();
+        if (nama) params.append("nama", nama);
+        if (jk) params.append("jenis_kelamin", jk);
+
+        const res = await fetch(`/api/anak/cari?${params.toString()}`);
+        const result = await res.json();
+
+        if (!res.ok) {
+          showChildAlert(result.detail || "Data Anak tidak ditemukan");
+          return;
+        }
+
+        const matchedIds = new Set(result.map((a) => a.id));
+        renderDaftarAnak(result, { highlightIds: matchedIds, isSearch: true });
+
+        // Langsung arahkan layar ke baris nama anak di tabel
+        const firstRow = tabelDaftarAnak.querySelector(`tr[data-anak-row="${result[0].id}"]`);
+        if (firstRow) {
+          firstRow.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          sectionDaftarAnak.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } catch (err) {
+        showChildAlert("Gagal menghubungi server.");
+      } finally {
+        btnCariAnak.disabled = false;
+        btnCariAnak.textContent = "Cari Data Anak";
+      }
+    });
+
+    btnTampilkanSemua.addEventListener("click", () => {
+      cariNama.value = "";
+      cariJK.value = "";
+      hideChildAlert();
+      loadDaftarAnak();
+    });
+
+    btnMuatDaftarAnak.addEventListener("click", () => {
+      hideChildAlert();
+      loadAnakStats();
+      loadDaftarAnak();
+    });
+
+    // --- Aksi Tahap 1: Tambah Data Anak Baru ---
+    btnTambahAnak.addEventListener("click", async () => {
+      hideChildAlert();
+
+      const nama = cariNama.value.trim();
+      const jk = cariJK.value;
+
+      if (!nama || !jk) {
+        showChildAlert("Lengkapi Nama Balita dan Jenis Kelamin untuk menambah anak baru.");
+        return;
+      }
+
+      btnTambahAnak.disabled = true;
+      btnTambahAnak.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch("/api/anak", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nama, jenis_kelamin: jk }),
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          showChildAlert(result.detail || "Gagal menambahkan data anak baru.");
+          return;
+        }
+
+        cariNama.value = "";
+        cariJK.value = "";
+        await loadAnakStats();
+        await enterMeasureStep(result);
+      } catch (err) {
+        showChildAlert("Gagal menghubungi server.");
+      } finally {
+        btnTambahAnak.disabled = false;
+        btnTambahAnak.textContent = "Tambah Data Anak Baru";
+      }
+    });
+
+    // --- Render Grafik KIA ---
+    function renderKiaChart(jenisKelamin, records) {
+      const ref = KIA_REF[jenisKelamin] || KIA_REF["laki-laki"];
+      const jkLabel = jenisKelamin === "perempuan" ? "Perempuan" : "Laki-laki";
+      kiaChartSubtitle.textContent = `Kurva referensi TB/U Anak ${jkLabel} sesuai Permenkes No. 2 Tahun 2020 (WHO)`;
+
+      const toPoints = (arr) => KIA_MONTHS.map((m, idx) => ({ x: m, y: arr[idx] }));
+      const topLimitPoints = KIA_MONTHS.map((m) => ({ x: m, y: 135 }));
+
+      const childPoints = [...records]
+        .sort((a, b) => a.umur - b.umur || a.id - b.id)
+        .map((r) => ({
+          x: r.umur,
+          y: r.tinggi_badan,
+          tanggal: r.tanggal_pengukuran,
+          bb: r.berat_badan,
+          status: r.status_gizi,
+        }));
+
+      const ctx = document.getElementById("kiaGrowthChart").getContext("2d");
+      if (kiaChart) kiaChart.destroy();
+
+      kiaChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          datasets: [
+            {
+              label: "Sangat Pendek (<-3 SD)",
+              data: toPoints(ref.sd_minus3),
+              borderColor: "#EF4444",
+              borderWidth: 1.2,
+              backgroundColor: "rgba(254, 202, 202, 0.55)",
+              fill: "start",
+              pointRadius: 0,
+              tension: 0.35,
+              order: 5,
+            },
+            {
+              label: "Pendek (-3 s.d. <-2 SD)",
+              data: toPoints(ref.sd_minus2),
+              borderColor: "#F59E0B",
+              borderWidth: 1.2,
+              backgroundColor: "rgba(253, 230, 138, 0.55)",
+              fill: "-1",
+              pointRadius: 0,
+              tension: 0.35,
+              order: 4,
+            },
+            {
+              label: "Median (0 SD)",
+              data: toPoints(ref.median),
+              borderColor: "#059669",
+              borderWidth: 1.2,
+              borderDash: [5, 5],
+              fill: false,
+              pointRadius: 0,
+              tension: 0.35,
+              order: 2,
+            },
+            {
+              label: "Normal (-2 s.d. +3 SD)",
+              data: toPoints(ref.sd_plus3),
+              borderColor: "#3B82F6",
+              borderWidth: 1.2,
+              backgroundColor: "rgba(167, 243, 208, 0.45)",
+              fill: 1,
+              pointRadius: 0,
+              tension: 0.35,
+              order: 3,
+            },
+            {
+              label: "Tinggi (>+3 SD)",
+              data: topLimitPoints,
+              borderColor: "transparent",
+              borderWidth: 0,
+              backgroundColor: "rgba(191, 219, 254, 0.40)",
+              fill: "-1",
+              pointRadius: 0,
+              order: 6,
+            },
+            {
+              label: `Pengukuran ${selectedChild ? selectedChild.nama : "Anak"}`,
+              data: childPoints,
+              borderColor: "#0F2942",
+              backgroundColor: "#008080",
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBorderColor: "#FFFFFF",
+              pointBorderWidth: 2,
+              fill: false,
+              tension: 0.15,
+              order: 1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "nearest", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              filter: (item) => item.datasetIndex === 5,
+              callbacks: {
+                title: (items) => {
+                  const pt = items[0]?.raw;
+                  return pt ? `Umur ${pt.x} bulan (${pt.tanggal || "-"})` : "";
+                },
+                label: (ctx) => {
+                  const pt = ctx.raw;
+                  return [
+                    `Tinggi Badan: ${pt.y} cm`,
+                    `Berat Badan: ${pt.bb} kg`,
+                    `Status: ${(pt.status || "").toUpperCase()}`,
+                  ];
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              type: "linear",
+              min: 0,
+              max: 60,
+              ticks: { stepSize: 6 },
+              title: { display: true, text: "Umur (Bulan)", color: "#64748B", font: { size: 12, weight: "600" } },
+              grid: { color: "rgba(220, 229, 239, 0.6)" },
+            },
+            y: {
+              min: 40,
+              max: 135,
+              ticks: { stepSize: 10 },
+              title: { display: true, text: "Tinggi / Panjang Badan (cm)", color: "#64748B", font: { size: 12, weight: "600" } },
+              grid: { color: "rgba(220, 229, 239, 0.6)" },
+            },
+          },
+        },
+      });
+    }
+
+    // --- Masuk ke Tahap 2 (Pengukuran Anak Terpilih) ---
+    async function enterMeasureStep(child) {
+      selectedChild = child;
+      selectedNama.textContent = child.nama;
+      selectedJK.textContent = child.jenis_kelamin === "laki-laki" ? "Laki-laki" : "Perempuan";
+      inputTanggal.value = getTodayDateString();
+      hasilBox.classList.add("hidden");
+
+      stepSelectChild.classList.add("hidden");
+      stepMeasureChild.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      await loadRiwayatAnak();
+    }
+
+    // --- Muat Riwayat & Update Grafik Anak Terpilih ---
+    async function loadRiwayatAnak() {
+      if (!selectedChild) return;
+      tabelRiwayat.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-[#64748B]">Memuat data...</td></tr>`;
+
+      try {
+        const res = await fetch(`/api/riwayat?anak_id=${selectedChild.id}`);
+        if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        const data = await res.json();
+
+        renderKiaChart(selectedChild.jenis_kelamin, data);
+
+        if (data.length === 0) {
+          tabelRiwayat.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-[#64748B]">Belum ada riwayat pengukuran untuk anak ini.</td></tr>`;
+          return;
+        }
+
+        tabelRiwayat.innerHTML = data
+          .map(
+            (row) => `
+          <tr class="hover:bg-[#F7F9FB]">
+            <td class="h-[42px] px-3 text-[#64748B] whitespace-nowrap">${escapeHtml(row.tanggal_pengukuran)}</td>
+            <td class="h-[42px] px-3">${row.umur}</td>
+            <td class="h-[42px] px-3">${row.tinggi_badan}</td>
+            <td class="h-[42px] px-3">${row.berat_badan}</td>
+            <td class="h-[42px] px-3">
+              <span class="px-3 py-1 rounded-full text-[12px] font-medium uppercase whitespace-nowrap ${getBadgeStyle(row.status_gizi)}">
+                ${escapeHtml(row.status_gizi)}
+              </span>
+            </td>
+            <td class="h-[42px] px-3 text-right whitespace-nowrap">
+              <button
+                type="button"
+                data-ai-record="${row.id}"
+                class="h-[30px] px-3 rounded-[7px] text-[12px] font-semibold transition cursor-pointer ${
+                  row.has_rekomendasi
+                    ? "bg-[#EFFAF8] hover:bg-[#DCF3ED] text-[#008080] border border-[#CBE8E0]"
+                    : "bg-white hover:bg-[#F7F9FB] text-[#0F2942] border border-[#DCE5EF]"
+                }"
+              >
+                ${row.has_rekomendasi ? "Lihat Saran" : "Buat Saran AI"}
+              </button>
+            </td>
+          </tr>
+        `
+          )
+          .join("");
+      } catch (err) {
+        tabelRiwayat.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-red-500">Gagal memuat riwayat pemeriksaan.</td></tr>`;
+      }
+    }
+
+    btnMuatUlang.addEventListener("click", loadRiwayatAnak);
+
+    tabelRiwayat.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-ai-record]");
+      if (!btn) return;
+      const recId = Number(btn.dataset.aiRecord);
+      fetchAiRecommendation(recId, { force: false, scrollToBox: true });
+    });
+
+    // --- Aksi Tahap 2: Submit Pengukuran & Prediksi ML ---
+    formPengukuran.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedChild) return;
+
+      btnAnalisis.disabled = true;
+      btnAnalisis.textContent = "Menganalisis...";
+
+      const payload = {
+        anak_id: selectedChild.id,
+        nama: selectedChild.nama,
+        jenis_kelamin: selectedChild.jenis_kelamin,
+        tanggal_pengukuran: inputTanggal.value || getTodayDateString(),
+        umur: parseInt(inputUmur.value, 10),
+        tinggi_badan: parseFloat(inputTinggi.value),
+        berat_badan: parseFloat(inputBerat.value),
+      };
+
+      try {
+        const res = await fetch("/api/prediksi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          const msg = Array.isArray(result.detail)
+            ? result.detail.map((d) => `${d.loc.slice(-1)[0]}: ${d.msg}`).join("\n")
+            : (result.detail || "Gagal menganalisis data.");
+          throw new Error(msg);
+        }
+
+        hasilBox.className = `mt-3 p-4 rounded-[12px] border ${getStatusBoxStyle(result.status_gizi)}`;
+        hasilStatus.textContent = result.status_gizi;
+        hasilKeterangan.textContent = result.keterangan;
+        hasilDetail.textContent =
+          `Tanggal ${result.tanggal_pengukuran} — Umur: ${result.umur} bulan, TB: ${result.tinggi_badan} cm, BB: ${result.berat_badan} kg`;
+
+        inputUmur.value = "";
+        inputTinggi.value = "";
+        inputBerat.value = "";
+        inputTanggal.value = getTodayDateString();
+
+        await loadRiwayatAnak();
+        fetchAiRecommendation(result.id, { force: false });
+      } catch (err) {
+        alert("Error:\n" + err.message);
+      } finally {
+        btnAnalisis.disabled = false;
+        btnAnalisis.textContent = "Analisis Status Gizi & Simpan Data";
+      }
+    });
+
+    btnMuatUlang.addEventListener("click", loadRiwayatAnak);
+    
+    
+    // --- Inisialisasi Awal ---
+    loadUserProfile();
+    loadAnakStats();
+    loadDaftarAnak();
+  </script>
+</body>
+</html>

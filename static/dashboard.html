@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SIMPOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#F7F9FB] text-[#162D40] relative overflow-x-hidden">
+
+  <!-- Tombol Avatar Pojok Kiri Atas (Pemicu Bilah Kiri) -->
+  <button
+    type="button"
+    id="btnOpenSidebar"
+    aria-label="Buka menu Akun Saya"
+    class="fixed left-[23px] top-[22px] z-30 w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden border border-[#CBE8E0] shadow-sm hover:ring-4 hover:ring-[#008080]/15 active:scale-95 transition cursor-pointer focus:outline-none"
+  >
+    <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+      <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+      <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+      <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+      <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+      <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+      <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+      <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+      <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+      <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+    </svg>
+  </button>
+
+  <!-- Konten Utama Dashboard -->
+  <div class="w-full max-w-[1248px] mx-auto px-4 sm:px-6 xl:px-0 pt-[92px] xl:pt-[48px] pb-14 flex flex-col gap-8">
+
+    <!-- Header Card -->
+    <header class="w-full min-h-[104px] bg-white rounded-[18px] border border-[#DCE5EF] shadow-[0_2px_4px_rgba(15,38,64,0.04)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-[18px]">
+      <div class="flex flex-col gap-[1px]">
+        <h1 class="text-[#008080] text-[32px] sm:text-[36px] font-bold leading-[1.35]">SIMPOS</h1>
+        <p class="text-[#64748B] text-[15px] font-normal leading-[21.75px]">
+          Sistem Pemantauan Tumbuh Kembang Anak
+        </p>
+      </div>
+      <div class="px-5 py-3 bg-[#EFFAF8] rounded-[9px] self-start sm:self-center">
+        <span class="text-[#008080] text-[14px] font-semibold leading-[20.3px]">Dashboard</span>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Card -->
+    <main class="w-full bg-white rounded-[18px] border border-[#DCE5EF] p-6 sm:p-[36px] flex flex-col">
+
+      <!-- Ucapan Selamat Datang -->
+      <section class="pb-[28px] flex flex-col gap-1">
+        <h2 class="text-[#008080] text-[32px] sm:text-[36px] font-bold leading-[1.35]">Selamat Datang</h2>
+        <p id="welcomeName" class="text-[#162D40] text-[24px] font-semibold leading-[34.8px]">...</p>
+        <p id="welcomeSubtitle" class="text-[#64748B] text-[15px] font-normal leading-[21.75px]">
+          Memuat informasi akun...
+        </p>
+      </section>
+
+      <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+      <!-- Daftar Kartu Menu -->
+      <section class="pt-[28px] flex flex-col gap-4">
+
+        <!-- Menu 01: Data Anak (Untuk Kader & Admin) -->
+        <div class="w-full min-h-[100px] px-5 sm:px-6 py-[22px] bg-white rounded-[12px] border border-[#DCE5EF] flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 hover:border-[#BFD4E4] transition">
+          <div class="w-[48px] h-[48px] bg-[#EFFAF8] rounded-[12px] flex items-center justify-center shrink-0">
+            <span class="text-[#008080] text-[16px] font-semibold leading-[23.2px]">01</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-[5px]">
+            <h3 class="text-[#162D40] text-[18px] font-semibold leading-[26.1px]">Data Anak</h3>
+            <p class="text-[#64748B] text-[14px] font-normal leading-[20.3px]">
+              Lihat dan kelola profil anak yang terdaftar.
+            </p>
+          </div>
+          <a
+            href="/data-anak"
+            class="px-5 py-3 bg-[#0D9488] hover:bg-[#0B7C72] rounded-[8px] text-white text-[14px] font-semibold leading-[20.3px] inline-flex items-center justify-center shrink-0 transition"
+          >
+            Kelola Data Anak
+          </a>
+        </div>
+
+        <!-- Menu 02: Akun Pengguna Kader (Khusus Admin) -->
+        <div
+          id="cardKelolaPengguna"
+          class="hidden w-full min-h-[100px] px-5 sm:px-6 py-[22px] bg-white rounded-[12px] border border-[#DCE5EF] flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 hover:border-[#BFD4E4] transition"
+        >
+          <div class="w-[48px] h-[48px] bg-[#EFFAF8] rounded-[12px] flex items-center justify-center shrink-0">
+            <span class="text-[#008080] text-[16px] font-semibold leading-[23.2px]">02</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-[5px]">
+            <h3 class="text-[#162D40] text-[18px] font-semibold leading-[26.1px]">Akun Pengguna Kader</h3>
+            <p class="text-[#64748B] text-[14px] font-normal leading-[20.3px]">
+              Lihat dan kelola akun pengguna kader
+            </p>
+          </div>
+          <a
+            href="/kelola-pengguna"
+            class="px-5 py-3 bg-[#0D9488] hover:bg-[#0B7C72] rounded-[8px] text-white text-[14px] font-semibold leading-[20.3px] inline-flex items-center justify-center shrink-0 transition"
+          >
+            Kelola Akun Pengguna
+          </a>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PANEL TRAFFIC AKUN PENGGUNA (KHUSUS ADMIN)                            -->
+    <!-- ===================================================================== -->
+    <section id="adminTrafficSection" class="hidden w-full flex flex-col gap-5">
+
+      <!-- Header Bagian Traffic -->
+      <div class="w-full bg-white rounded-[18px] border border-[#DCE5EF] p-6 sm:px-[36px] flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[#008080] text-[22px] sm:text-[24px] font-bold leading-[1.35]">
+              Traffic &amp; Aktivitas Akun Pengguna
+            </h2>
+            <p class="text-[#64748B] text-[14px] mt-0.5">
+              Pantau trafik login 7 hari terakhir, status akun yang sedang aktif, dan riwayat penggunaan SIMPOS.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-center">
+            <span id="trafficUpdatedAt" class="text-[12px] text-[#64748B]"></span>
+            <button
+              type="button"
+              id="btnRefreshTraffic"
+              class="h-[38px] px-4 bg-[#EFFAF8] hover:bg-[#DCF3ED] rounded-[8px] border border-[#CBE8E0] text-[#008080] text-[13px] font-semibold transition cursor-pointer"
+            >
+              Muat Ulang
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Ringkasan Traffic -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-[12px] bg-[#F7FCFB] border border-[#CBE8E0] flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span class="text-[12px] font-medium text-[#008080]">Sedang Online</span>
+            </div>
+            <p id="statOnline" class="text-[28px] font-bold text-[#162D40] leading-tight mt-1">0</p>
+            <p id="statKaderRatio" class="text-[12px] text-[#64748B]">0/0 akun kader aktif</p>
+          </div>
+
+          <div class="p-4 rounded-[12px] bg-white border border-[#DCE5EF] flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-[#64748B]">Login Hari Ini</span>
+            <p id="statLoginsToday" class="text-[28px] font-bold text-[#008080] leading-tight mt-1">0</p>
+            <p class="text-[12px] text-[#64748B]">Sesi masuk berhasil</p>
+          </div>
+
+          <div class="p-4 rounded-[12px] bg-white border border-[#DCE5EF] flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-[#64748B]">Login Gagal Hari Ini</span>
+            <p id="statFailedToday" class="text-[28px] font-bold text-[#B42318] leading-tight mt-1">0</p>
+            <p class="text-[12px] text-[#64748B]">Sandi salah / nonaktif</p>
+          </div>
+
+          <div class="p-4 rounded-[12px] bg-white border border-[#DCE5EF] flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-[#64748B]">Aktivitas Hari Ini</span>
+            <p id="statActivitiesToday" class="text-[28px] font-bold text-[#162D40] leading-tight mt-1">0</p>
+            <p class="text-[12px] text-[#64748B]">Total aksi tercatat</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Grafik Login & Status Online Akun -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Kiri: Grafik Trafik Login 7 Hari Terakhir -->
+        <div class="lg:col-span-7 bg-white rounded-[18px] border border-[#DCE5EF] p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[#162D40] text-[18px] font-semibold">Grafik Trafik Login (7 Hari Terakhir)</h3>
+              <p class="text-[#64748B] text-[13px]">Perbandingan jumlah login berhasil, aktivitas, dan login gagal harian.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[12px] text-[#64748B]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#008080]"></span>Login Berhasil
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#62B8AD]"></span>Aktivitas Lain
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#F04438]"></span>Login Gagal
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[270px]">
+            <canvas id="trafficLoginChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Kanan: Status Online & Terakhir Aktif -->
+        <div class="lg:col-span-5 bg-white rounded-[18px] border border-[#DCE5EF] p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[#162D40] text-[18px] font-semibold">Status Akun Pengguna</h3>
+              <p class="text-[#64748B] text-[13px]">Online jika aktif dalam 5 menit terakhir.</p>
+            </div>
+            <span id="onlineBadgePill" class="px-3 py-1 rounded-full bg-[#EFFAF8] text-[#008080] text-[12px] font-semibold shrink-0">
+              0 online
+            </span>
+          </div>
+
+          <div id="userStatusList" class="flex flex-col divide-y divide-[#DCE5EF] max-h-[270px] overflow-y-auto pr-1">
+            <p class="py-6 text-center text-[13px] text-[#64748B]">Memuat status akun...</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tabel Log Aktivitas Terbaru -->
+      <div class="w-full bg-white rounded-[18px] border border-[#DCE5EF] p-6 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-[#162D40] text-[18px] font-semibold">Log Aktivitas Terbaru</h3>
+            <p class="text-[#64748B] text-[13px]">25 aktivitas terakhir seluruh akun di SIMPOS.</p>
+          </div>
+          <select
+            id="filterLogCategory"
+            class="h-[38px] px-3 bg-white rounded-[8px] border border-[#DCE5EF] text-[13px] text-[#162D40] focus:outline-none focus:border-[#008080] self-start sm:self-center"
+          >
+            <option value="all">Semua Aktivitas</option>
+            <option value="auth">Login &amp; Keluar</option>
+            <option value="balita">Data Anak &amp; Pengukuran</option>
+            <option value="akun">Manajemen &amp; Pengaturan Akun</option>
+          </select>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="bg-[#F1F5F9] text-[#64748B] text-[11px] font-semibold uppercase tracking-wide">
+                <th class="h-[38px] px-3 whitespace-nowrap">WAKTU</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">PENGGUNA</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">AKTIVITAS</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">KETERANGAN</th>
+              </tr>
+            </thead>
+            <tbody id="tabelActivityLogs" class="divide-y divide-[#DCE5EF] text-[13px] text-[#162D40]">
+              <tr>
+                <td colspan="4" class="text-center py-6 text-[#64748B]">Memuat log aktivitas...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PANEL TREN & RINGKASAN STUNTING BALITA (KHUSUS KADER)                 -->
+    <!-- ===================================================================== -->
+    <section id="kaderStuntingSection" class="hidden w-full flex flex-col gap-5">
+
+      <!-- Header & 4 Kartu Ringkasan -->
+      <div class="w-full bg-white rounded-[18px] border border-[#DCE5EF] p-6 sm:px-[36px] flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[#008080] text-[22px] sm:text-[24px] font-bold leading-[1.35]">
+              Pemantauan &amp; Tren Stunting Balita
+            </h2>
+            <p class="text-[#64748B] text-[14px] mt-0.5">
+              Dihitung per anak berdasarkan status dari pengukuran terakhir (Permenkes No. 2 Tahun 2020).
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btnRefreshStunting"
+            class="h-[38px] px-4 bg-[#EFFAF8] hover:bg-[#DCF3ED] rounded-[8px] border border-[#CBE8E0] text-[#008080] text-[13px] font-semibold self-start sm:self-center transition cursor-pointer"
+          >
+            Muat Ulang
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Anak Stunting Aktif -->
+          <div class="p-4 rounded-[12px] bg-[#FFF8F6] border border-[#FECACA] flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-[#B42318]">Anak Mengalami Stunting</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <p id="kaderStatStunting" class="text-[28px] font-bold text-[#D92D20] leading-tight">0</p>
+              <span id="kaderStatPersen" class="text-[12px] font-semibold text-[#B42318] bg-[#FEE2E2] px-2 py-0.5 rounded-full">0%</span>
+            </div>
+            <p id="kaderStatStuntingDetail" class="text-[12px] text-[#64748B]">0 sangat pendek · 0 pendek</p>
+          </div>
+
+          <!-- Anak Normal -->
+          <div class="p-4 rounded-[12px] bg-[#F7FCFB] border border-[#CBE8E0] flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-[#008080]">Anak Status Normal</span>
+            <p id="kaderStatNormal" class="text-[28px] font-bold text-[#008080] leading-tight mt-1">0</p>
+            <p class="text-[12px] text-[#64748B]">Pengukuran terakhir normal</p>
+          </div>
+
+          <!-- Anak Tinggi -->
+          <div class="p-4 rounded-[12px] bg-white border border-[#BFDBFE] flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-[#1D4ED8]">Anak Status Tinggi</span>
+            <p id="kaderStatTinggi" class="text-[28px] font-bold text-[#1D4ED8] leading-tight mt-1">0</p>
+            <p class="text-[12px] text-[#64748B]">Di atas +3 SD</p>
+          </div>
+
+          <!-- Total Anak Terdaftar -->
+          <div class="p-4 rounded-[12px] bg-white border border-[#DCE5EF] flex flex-col gap-1">
+            <span class="text-[12px] font-medium text-[#64748B]">Total Anak Terdaftar</span>
+            <p id="kaderStatTotalAnak" class="text-[28px] font-bold text-[#162D40] leading-tight mt-1">0</p>
+            <p id="kaderStatUkurDetail" class="text-[12px] text-[#64748B]">0 sudah diukur · 0 belum</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Grafik Tren & Distribusi Status Terakhir -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Kiri: Grafik Tren Anak Stunting 6 Bulan Terakhir -->
+        <div class="lg:col-span-8 bg-white rounded-[18px] border border-[#DCE5EF] p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[#162D40] text-[18px] font-semibold">Tren Jumlah Anak Stunting (6 Bulan Terakhir)</h3>
+              <p class="text-[#64748B] text-[13px]">
+                Jumlah anak unik dengan status terakhir stunting dibanding anak normal hingga akhir tiap bulan.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[12px] text-[#64748B]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-2.5 rounded-sm bg-[#D92D20]"></span>Stunting (Pendek &amp; Sangat Pendek)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-2.5 rounded-sm bg-[#008080]"></span>Normal
+              </span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[270px]">
+            <canvas id="stuntingTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Kanan: Distribusi Status Anak Saat Ini -->
+        <div class="lg:col-span-4 bg-white rounded-[18px] border border-[#DCE5EF] p-6 flex flex-col gap-4">
+          <div>
+            <h3 class="text-[#162D40] text-[18px] font-semibold">Status Gizi Saat Ini</h3>
+            <p class="text-[#64748B] text-[13px]">Komposisi dari pengukuran terakhir tiap anak.</p>
+          </div>
+
+          <div class="relative w-full h-[180px] flex items-center justify-center">
+            <canvas id="stuntingDistChart"></canvas>
+            <p id="distEmptyText" class="hidden text-[13px] text-[#64748B] text-center">
+              Belum ada data pengukuran.
+            </p>
+          </div>
+
+          <div id="distLegendList" class="grid grid-cols-2 gap-2 text-[12px] pt-1"></div>
+        </div>
+
+      </div>
+
+      <!-- Tabel Daftar Anak Perlu Pemantauan (Status Terakhir Stunting) -->
+      <div class="w-full bg-white rounded-[18px] border border-[#DCE5EF] p-6 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-[#162D40] text-[18px] font-semibold">Anak dalam Pemantauan Stunting</h3>
+            <p class="text-[#64748B] text-[13px]">
+              Daftar anak yang hasil pengukuran terakhirnya terklasifikasi Stunted atau Severely Stunted.
+            </p>
+          </div>
+          <a
+            href="/data-anak"
+            class="text-[#008080] hover:underline text-[13px] font-semibold self-start sm:self-center"
+          >
+            Buka Kelola Data Anak &rsaquo;
+          </a>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[660px]">
+            <thead>
+              <tr class="bg-[#F1F5F9] text-[#64748B] text-[11px] font-semibold uppercase tracking-wide">
+                <th class="h-[38px] px-3 whitespace-nowrap">NAMA BALITA</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">JK</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">UKUR TERAKHIR</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">UMUR</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">TB / BB</th>
+                <th class="h-[38px] px-3 whitespace-nowrap">STATUS TERAKHIR</th>
+              </tr>
+            </thead>
+            <tbody id="tabelAnakStunting" class="divide-y divide-[#DCE5EF] text-[13px] text-[#162D40]">
+              <tr>
+                <td colspan="6" class="text-center py-6 text-[#64748B]">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Backdrop Gelap Bilah Kiri -->
+  <div
+    id="sidebarBackdrop"
+    class="fixed inset-0 z-40 bg-[#162D40]/[0.18] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- Bilah Kiri (Slide-out Drawer dari kiri ke kanan) -->
+  <aside
+    id="sidebarDrawer"
+    aria-hidden="true"
+    class="fixed top-0 left-0 z-50 h-full w-[336px] max-w-[86vw] bg-white p-6 shadow-[6px_0_24px_rgba(15,38,64,0.12)] flex flex-col gap-7 -translate-x-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-full flex items-center gap-3">
+      <h2 class="flex-1 text-[#008080] text-[22px] font-bold leading-[31.9px]">Akun Saya</h2>
+      <button
+        type="button"
+        id="btnCloseSidebar"
+        aria-label="Tutup menu Akun Saya"
+        class="w-[36px] h-[36px] bg-[#F7F9FB] hover:bg-[#EBF0F5] rounded-[8px] flex items-center justify-center text-[#64748B] text-[26px] leading-none transition cursor-pointer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="w-full pt-2 pb-1 flex items-center gap-[14px]">
+      <div class="w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden shrink-0">
+        <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+          <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+          <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+          <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+          <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+          <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+          <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+          <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+          <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+          <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0 flex flex-col gap-[3px]">
+        <p id="sidebarName" class="text-[#162D40] text-[18px] font-semibold leading-[26.1px] truncate">...</p>
+        <p class="text-[#64748B] text-[13px] font-medium leading-[18.85px]">SIMPOS</p>
+      </div>
+    </div>
+
+    <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+    <nav class="w-full flex flex-col gap-3">
+      <a
+        href="/pengaturan-akun"
+        class="w-full p-4 bg-[#EFFAF8] hover:bg-[#DCF3ED] rounded-[10px] flex items-center gap-3 transition"
+      >
+        <span class="flex-1 text-[#008080] text-[16px] font-semibold leading-[23.2px]">Pengaturan Akun</span>
+        <span class="text-[#008080] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </a>
+
+      <button
+        type="button"
+        id="btnLogout"
+        class="w-full p-4 bg-[#FFF3F2] hover:bg-[#FFE3E1] rounded-[10px] flex items-center gap-3 text-left transition cursor-pointer"
+      >
+        <span class="flex-1 text-[#B42318] text-[16px] font-semibold leading-[23.2px]">Keluar</span>
+        <span class="text-[#B42318] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </button>
+    </nav>
+  </aside>
+
+  <script>
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    // --- State ---
+    let trafficChart = null;
+    let cachedLogs = [];
+    let trafficIntervalId = null;
+
+    // --- Referensi Elemen ---
+    const btnOpenSidebar = document.getElementById("btnOpenSidebar");
+    const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+    const sidebarDrawer = document.getElementById("sidebarDrawer");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const btnLogout = document.getElementById("btnLogout");
+
+    const welcomeName = document.getElementById("welcomeName");
+    const welcomeSubtitle = document.getElementById("welcomeSubtitle");
+    const sidebarName = document.getElementById("sidebarName");
+    const cardKelolaPengguna = document.getElementById("cardKelolaPengguna");
+
+    const adminTrafficSection = document.getElementById("adminTrafficSection");
+    const btnRefreshTraffic = document.getElementById("btnRefreshTraffic");
+    const trafficUpdatedAt = document.getElementById("trafficUpdatedAt");
+    const statOnline = document.getElementById("statOnline");
+    const statKaderRatio = document.getElementById("statKaderRatio");
+    const statLoginsToday = document.getElementById("statLoginsToday");
+    const statFailedToday = document.getElementById("statFailedToday");
+    const statActivitiesToday = document.getElementById("statActivitiesToday");
+    const onlineBadgePill = document.getElementById("onlineBadgePill");
+    const userStatusList = document.getElementById("userStatusList");
+    const filterLogCategory = document.getElementById("filterLogCategory");
+    const tabelActivityLogs = document.getElementById("tabelActivityLogs");
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    // --- Animasi Buka / Tutup Bilah Kiri ---
+    function openSidebar() {
+      sidebarDrawer.classList.remove("-translate-x-full");
+      sidebarDrawer.classList.add("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "false");
+      sidebarBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.add("opacity-100", "pointer-events-auto");
+    }
+
+    function closeSidebar() {
+      sidebarDrawer.classList.add("-translate-x-full");
+      sidebarDrawer.classList.remove("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "true");
+      sidebarBackdrop.classList.add("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+    }
+
+    btnOpenSidebar.addEventListener("click", openSidebar);
+    btnCloseSidebar.addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSidebar();
+    });
+
+    // --- Badge Gaya Log Aktivitas ---
+    function getActionBadgeClass(action) {
+      if (action === "login") return "bg-[#EFFAF8] text-[#008080]";
+      if (action === "login_failed") return "bg-[#FEE2E2] text-[#D92D20]";
+      if (action === "logout") return "bg-[#F1F5F9] text-[#475569]";
+      if (action === "pengukuran" || action === "tambah_anak" || action === "edit_anak") {
+        return "bg-[#DBEAFE] text-[#1D4ED8]";
+      }
+      if (action === "hapus_kader") return "bg-[#FFF3F2] text-[#B42318]";
+      return "bg-[#FEF3C7] text-[#B45309]";
+    }
+
+    function matchLogCategory(action, category) {
+      if (category === "all") return true;
+      if (category === "auth") return ["login", "login_failed", "logout"].includes(action);
+      if (category === "balita") return ["tambah_anak", "edit_anak", "pengukuran"].includes(action);
+      if (category === "akun") {
+        return ["tambah_kader", "ubah_kader", "hapus_kader", "ubah_profil", "ubah_password"].includes(action);
+      }
+      return true;
+    }
+
+    // --- Render Grafik Trafik Login ---
+    function renderTrafficChart(dailyData) {
+      const ctx = document.getElementById("trafficLoginChart").getContext("2d");
+      if (trafficChart) trafficChart.destroy();
+
+      trafficChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: dailyData.map((d) => d.label),
+          datasets: [
+            {
+              label: "Login Berhasil",
+              data: dailyData.map((d) => d.login_sukses),
+              backgroundColor: "#008080",
+              borderRadius: 6,
+              maxBarThickness: 28,
+            },
+            {
+              label: "Aktivitas Lain",
+              data: dailyData.map((d) => d.aktivitas),
+              backgroundColor: "#62B8AD",
+              borderRadius: 6,
+              maxBarThickness: 28,
+            },
+            {
+              label: "Login Gagal",
+              data: dailyData.map((d) => d.login_gagal),
+              backgroundColor: "#F04438",
+              borderRadius: 6,
+              maxBarThickness: 28,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#64748B", font: { size: 12 } },
+            },
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 1,
+                precision: 0,
+                color: "#64748B",
+                font: { size: 12 },
+              },
+              grid: { color: "rgba(220, 229, 239, 0.7)" },
+            },
+          },
+        },
+      });
+    }
+
+    // --- Render Status Online Akun ---
+    function renderUsersStatus(users) {
+      if (!users || users.length === 0) {
+        userStatusList.innerHTML = `<p class="py-6 text-center text-[13px] text-[#64748B]">Belum ada akun terdaftar.</p>`;
+        return;
+      }
+
+      userStatusList.innerHTML = users
+        .map((u) => {
+          const roleLabel = u.role === "admin" ? "Admin" : "Kader";
+          const roleBadge =
+            u.role === "admin"
+              ? "bg-[#EFFAF8] text-[#008080]"
+              : "bg-[#F1F5F9] text-[#475569]";
+
+          let statusBadge = "";
+          if (u.status !== "aktif") {
+            statusBadge = `<span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#B42318]">
+              <span class="w-2 h-2 rounded-full bg-[#F04438]"></span>Nonaktif
+            </span>`;
+          } else if (u.is_online) {
+            statusBadge = `<span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-emerald-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>Online
+            </span>`;
+          } else {
+            statusBadge = `<span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
+              <span class="w-2 h-2 rounded-full bg-slate-300"></span>Offline
+            </span>`;
+          }
+
+          return `
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex flex-col">
+                <div class="flex items-center gap-2">
+                  <p class="text-[14px] font-semibold text-[#162D40] truncate">${escapeHtml(u.nama_lengkap)}</p>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${roleBadge}">${roleLabel}</span>
+                </div>
+                <p class="text-[12px] text-[#64748B] truncate">
+                  @${escapeHtml(u.username)} · Login: ${escapeHtml(u.last_login)}
+                </p>
+              </div>
+              <div class="shrink-0 text-right flex flex-col items-end">
+                ${statusBadge}
+                <span class="text-[11px] text-[#94A3B8]">Aktif: ${escapeHtml(u.last_seen)}</span>
+              </div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    // --- Render Tabel Log Aktivitas ---
+    function renderActivityLogs() {
+      const category = filterLogCategory.value;
+      const filtered = cachedLogs.filter((r) => matchLogCategory(r.action, category));
+
+      if (filtered.length === 0) {
+        tabelActivityLogs.innerHTML = `
+          <tr>
+            <td colspan="4" class="text-center py-6 text-[#64748B]">Belum ada log aktivitas pada kategori ini.</td>
+          </tr>`;
+        return;
+      }
+
+      tabelActivityLogs.innerHTML = filtered
+        .map(
+          (row) => `
+          <tr class="hover:bg-[#F7F9FB]">
+            <td class="py-3 px-3 text-[#64748B] whitespace-nowrap">${escapeHtml(row.waktu)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="font-medium text-[#162D40]">${escapeHtml(row.nama_lengkap)}</span>
+              <span class="text-[12px] text-[#64748B] ml-1">(@${escapeHtml(row.username)})</span>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${getActionBadgeClass(row.action)}">
+                ${escapeHtml(row.action_label)}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-[#475569]">${escapeHtml(row.detail)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    // --- Muat Data Traffic Khusus Admin ---
+    async function loadAdminTraffic() {
+      try {
+        const res = await fetch("/api/admin/traffic");
+        if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        if (!res.ok) return;
+
+        const data = await res.json();
+        const s = data.summary;
+
+        statOnline.textContent = s.online_count;
+        statKaderRatio.textContent = `${s.active_kader}/${s.total_kader} akun kader aktif`;
+        statLoginsToday.textContent = s.logins_today;
+        statFailedToday.textContent = s.failed_logins_today;
+        statActivitiesToday.textContent = s.activities_today;
+        onlineBadgePill.textContent = `${s.online_count} online`;
+
+        const now = new Date();
+        trafficUpdatedAt.textContent =
+          `Diperbarui ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+
+        renderTrafficChart(data.daily_chart);
+        renderUsersStatus(data.users_status);
+        cachedLogs = data.recent_logs || [];
+        renderActivityLogs();
+      } catch (err) {
+        userStatusList.innerHTML = `<p class="py-6 text-center text-[13px] text-red-500">Gagal memuat data traffic.</p>`;
+      }
+    }
+
+    filterLogCategory.addEventListener("change", renderActivityLogs);
+    btnRefreshTraffic.addEventListener("click", loadAdminTraffic);
+
+    // --- Muat Data Pengguna Login (Admin vs Kader) ---
+    async function loadUserProfile() {
+      try {
+        const res = await fetch("/api/me");
+        if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        const user = await res.json();
+
+        const isAdmin = user.role === "admin";
+        const displayName = user.nama_lengkap || (isAdmin ? "Admin" : user.username);
+
+        welcomeName.textContent = displayName;
+        sidebarName.textContent = displayName;
+
+        if (isAdmin) {
+          welcomeSubtitle.textContent = "Kelola data anak dan akun pengguna kader";
+          cardKelolaPengguna.classList.remove("hidden");
+          adminTrafficSection.classList.remove("hidden");
+          kaderStuntingSection.classList.add("hidden");
+
+          await loadAdminTraffic();
+          if (trafficIntervalId) clearInterval(trafficIntervalId);
+          trafficIntervalId = setInterval(loadAdminTraffic, 30000);
+        } else {
+          welcomeSubtitle.textContent = "Kelola data anak dan pantau tumbuh kembang anak";
+          cardKelolaPengguna.classList.add("hidden");
+          adminTrafficSection.classList.add("hidden");
+          kaderStuntingSection.classList.remove("hidden");
+
+          await loadKaderStuntingStats();
+        }
+      } catch (err) {
+        welcomeName.textContent = "Pengguna";
+        welcomeSubtitle.textContent = "Gagal memuat data akun.";
+      }
+    }
+
+    // --- Tombol Keluar ---
+    btnLogout.addEventListener("click", async () => {
+      if (trafficIntervalId) clearInterval(trafficIntervalId);
+      await fetch("/api/logout", { method: "POST" });
+      window.location.replace("/login");
+    });
+
+// --- Panel Tren Stunting (Khusus Kader) ---
+    let stuntingTrendChart = null;
+    let stuntingDistChart = null;
+
+    const kaderStuntingSection = document.getElementById("kaderStuntingSection");
+    const btnRefreshStunting = document.getElementById("btnRefreshStunting");
+    const kaderStatStunting = document.getElementById("kaderStatStunting");
+    const kaderStatPersen = document.getElementById("kaderStatPersen");
+    const kaderStatStuntingDetail = document.getElementById("kaderStatStuntingDetail");
+    const kaderStatNormal = document.getElementById("kaderStatNormal");
+    const kaderStatTinggi = document.getElementById("kaderStatTinggi");
+    const kaderStatTotalAnak = document.getElementById("kaderStatTotalAnak");
+    const kaderStatUkurDetail = document.getElementById("kaderStatUkurDetail");
+    const distEmptyText = document.getElementById("distEmptyText");
+    const distLegendList = document.getElementById("distLegendList");
+    const tabelAnakStunting = document.getElementById("tabelAnakStunting");
+
+    function renderStuntingTrendChart(monthlyData) {
+      const ctx = document.getElementById("stuntingTrendChart").getContext("2d");
+      if (stuntingTrendChart) stuntingTrendChart.destroy();
+
+      stuntingTrendChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: monthlyData.map((d) => d.label),
+          datasets: [
+            {
+              label: "Anak Stunting",
+              data: monthlyData.map((d) => d.total_stunting),
+              borderColor: "#D92D20",
+              backgroundColor: "rgba(217, 45, 32, 0.10)",
+              borderWidth: 2.5,
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5,
+              pointBackgroundColor: "#D92D20",
+              pointBorderColor: "#FFFFFF",
+              pointBorderWidth: 2,
+              fill: true,
+              tension: 0.3,
+            },
+            {
+              label: "Anak Normal",
+              data: monthlyData.map((d) => d.normal),
+              borderColor: "#008080",
+              backgroundColor: "rgba(0, 128, 128, 0.08)",
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              pointBackgroundColor: "#008080",
+              pointBorderColor: "#FFFFFF",
+              pointBorderWidth: 2,
+              fill: false,
+              tension: 0.3,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex;
+                  if (idx === undefined) return "";
+                  const m = monthlyData[idx];
+                  return [
+                    `─────────────────`,
+                    `Sangat Pendek: ${m.severely_stunted} anak`,
+                    `Pendek: ${m.stunted} anak`,
+                    `Prevalensi Stunting: ${m.persen_stunting}% (${m.total_stunting}/${m.total_terukur} anak)`,
+                  ];
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#64748B", font: { size: 12 } },
+            },
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 1,
+                precision: 0,
+                color: "#64748B",
+                font: { size: 12 },
+              },
+              title: { display: true, text: "Jumlah Anak", color: "#64748B", font: { size: 12, weight: "600" } },
+              grid: { color: "rgba(220, 229, 239, 0.7)" },
+            },
+          },
+        },
+      });
+    }
+
+    function renderStuntingDistChart(summary) {
+      const canvas = document.getElementById("stuntingDistChart");
+      const items = [
+        { label: "Sangat Pendek", count: summary.severely_stunted, color: "#D92D20" },
+        { label: "Pendek", count: summary.stunted, color: "#F59E0B" },
+        { label: "Normal", count: summary.normal, color: "#008080" },
+        { label: "Tinggi", count: summary.tinggi, color: "#1D4ED8" },
+      ];
+
+      distLegendList.innerHTML = items
+        .map(
+          (it) => `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-[8px] bg-[#F7F9FB] border border-[#DCE5EF]">
+            <span class="inline-flex items-center gap-1.5 text-[#475569] truncate">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.color}"></span>
+              ${it.label}
+            </span>
+            <span class="font-semibold text-[#162D40] ml-1">${it.count}</span>
+          </div>`
+        )
+        .join("");
+
+      if (stuntingDistChart) {
+        stuntingDistChart.destroy();
+        stuntingDistChart = null;
+      }
+
+      if (summary.sudah_diukur === 0) {
+        canvas.classList.add("hidden");
+        distEmptyText.classList.remove("hidden");
+        return;
+      }
+
+      canvas.classList.remove("hidden");
+      distEmptyText.classList.add("hidden");
+
+      stuntingDistChart = new Chart(canvas.getContext("2d"), {
+        type: "doughnut",
+        data: {
+          labels: items.map((i) => i.label),
+          datasets: [
+            {
+              data: items.map((i) => i.count),
+              backgroundColor: items.map((i) => i.color),
+              borderColor: "#FFFFFF",
+              borderWidth: 2,
+              hoverOffset: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "66%",
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.label}: ${ctx.raw} anak`,
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function renderDaftarAnakStunting(list) {
+      if (!list || list.length === 0) {
+        tabelAnakStunting.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-6 text-[#008080] font-medium">
+              Tidak ada anak dengan status stunting pada pengukuran terakhir.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tabelAnakStunting.innerHTML = list
+        .map((row) => {
+          const isSevere = (row.status_gizi || "").toLowerCase().includes("severe");
+          const badgeClass = isSevere
+            ? "bg-[#FEE2E2] text-[#D92D20]"
+            : "bg-[#FEF3C7] text-[#B45309]";
+          const jkLabel = row.jenis_kelamin === "laki-laki" ? "Laki-laki" : "Perempuan";
+
+          return `
+            <tr class="hover:bg-[#F7F9FB]">
+              <td class="py-3 px-3 font-semibold text-[#162D40] whitespace-nowrap">${escapeHtml(row.nama)}</td>
+              <td class="py-3 px-3 text-[#64748B] whitespace-nowrap">${jkLabel}</td>
+              <td class="py-3 px-3 text-[#64748B] whitespace-nowrap">${escapeHtml(row.tanggal_pengukuran)}</td>
+              <td class="py-3 px-3 whitespace-nowrap">${row.umur} bln</td>
+              <td class="py-3 px-3 whitespace-nowrap">${row.tinggi_badan} cm / ${row.berat_badan} kg</td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase ${badgeClass}">
+                  ${escapeHtml(row.status_gizi)}
+                </span>
+              </td>
+            </tr>`;
+        })
+        .join("");
+    }
+
+    async function loadKaderStuntingStats() {
+      try {
+        const res = await fetch("/api/kader/stunting-stats");
+        if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        if (!res.ok) return;
+
+        const data = await res.json();
+        const s = data.summary;
+
+        kaderStatStunting.textContent = s.total_stunting;
+        kaderStatPersen.textContent = `${s.persen_stunting}%`;
+        kaderStatStuntingDetail.textContent = `${s.severely_stunted} sangat pendek · ${s.stunted} pendek`;
+        kaderStatNormal.textContent = s.normal;
+        kaderStatTinggi.textContent = s.tinggi;
+        kaderStatTotalAnak.textContent = s.total_anak;
+        kaderStatUkurDetail.textContent = `${s.sudah_diukur} sudah diukur · ${s.belum_diukur} belum`;
+
+        renderStuntingTrendChart(data.monthly_trend || []);
+        renderStuntingDistChart(s);
+        renderDaftarAnakStunting(data.daftar_stunting || []);
+      } catch (err) {
+        tabelAnakStunting.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-6 text-red-500">Gagal memuat statistik stunting.</td>
+          </tr>`;
+      }
+    }
+
+    btnRefreshStunting.addEventListener("click", loadKaderStuntingStats);
+
+    loadUserProfile();
+  </script>
+</body>
+</html>

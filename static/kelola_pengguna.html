@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Akun Pengguna — SIMPOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#F7F9FB] text-[#162D40] relative overflow-x-hidden">
+
+  <!-- Tombol Avatar Pojok Kiri Atas (Pemicu Bilah Kiri) -->
+  <button
+    type="button"
+    id="btnOpenSidebar"
+    aria-label="Buka menu Akun Saya"
+    class="fixed left-[23px] top-[22px] z-30 w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden border border-[#CBE8E0] shadow-sm hover:ring-4 hover:ring-[#008080]/15 active:scale-95 transition cursor-pointer focus:outline-none"
+  >
+    <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+      <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+      <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+      <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+      <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+      <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+      <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+      <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+      <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+      <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+    </svg>
+  </button>
+
+  <!-- Kontainer Utama -->
+  <div class="w-full max-w-[1248px] mx-auto px-4 sm:px-6 xl:px-0 pt-[92px] xl:pt-[48px] pb-14 flex flex-col gap-8">
+
+    <!-- Header Card -->
+    <header class="w-full min-h-[104px] bg-white rounded-[18px] border border-[#DCE5EF] shadow-[0_2px_4px_rgba(15,38,64,0.04)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-[18px]">
+      <div class="flex flex-col gap-[1px]">
+        <h1 class="text-[#008080] text-[32px] sm:text-[36px] font-bold leading-[1.35]">SIMPOS</h1>
+        <p class="text-[#64748B] text-[15px] font-normal leading-[21.75px]">
+          Sistem Pemantauan Tumbuh Kembang Anak
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 self-start sm:self-center">
+        <a
+          href="/dashboard"
+          class="h-[44px] px-4 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] inline-flex items-center justify-center gap-2 text-[#008080] text-[14px] font-semibold leading-[20.3px] transition"
+        >
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#008080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9.5 21v-6h5v6" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <div class="h-[44px] px-5 bg-[#EFFAF8] rounded-[9px] inline-flex items-center">
+          <span class="text-[#008080] text-[14px] font-semibold leading-[20.3px]">Kelola Akun Pengguna</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="w-full flex flex-col gap-5">
+
+      <!-- Card Sub-Header -->
+      <section class="w-full p-6 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col items-start gap-4">
+        <a
+          href="/dashboard"
+          class="h-[40px] px-3 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] inline-flex items-center justify-center gap-2 text-[#008080] text-[14px] font-semibold leading-[20.3px] transition"
+        >
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#008080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Kembali</span>
+        </a>
+
+        <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <h2 class="text-[#008080] text-[24px] sm:text-[28px] font-bold leading-[1.35]">
+              Kelola Akun Pengguna Kader
+            </h2>
+            <p class="text-[#64748B] text-[14px] font-normal leading-[20px]">
+              Lihat dan kelola akun kader yang menggunakan SIMPOS.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btnOpenAddModal"
+            class="h-[40px] px-4 bg-[#0D9488] hover:bg-[#0B7C72] active:scale-[0.98] rounded-[8px] text-white text-[14px] font-semibold leading-[20px] inline-flex items-center justify-center gap-2 self-start sm:self-center shrink-0 transition cursor-pointer"
+          >
+            <span>+</span>
+            <span>Tambah Akun Kader</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Card Tabel Daftar Akun Kader -->
+      <section class="w-full p-6 bg-white rounded-[16px] border border-[#DCE5EF] flex flex-col gap-5">
+
+        <!-- Judul Tabel & Jumlah Akun -->
+        <div class="w-full flex items-center justify-between gap-3">
+          <h3 class="text-[#162D40] text-[20px] font-semibold leading-[29px]">Daftar Akun Kader</h3>
+          <span id="totalCountLabel" class="text-[#64748B] text-[12px] font-normal leading-[17px]">
+            0 akun
+          </span>
+        </div>
+
+        <!-- Baris Pencarian & Filter Status -->
+        <form id="formFilter" class="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari nama atau nama pengguna…"
+            class="flex-1 h-[44px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] text-[14px] text-[#162D40] placeholder-[#64748B] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+          />
+          <button
+            type="submit"
+            id="btnSearch"
+            class="sm:w-[88px] h-[44px] px-4 bg-[#0D9488] hover:bg-[#0B7C72] rounded-[8px] text-white text-[14px] font-semibold leading-[20px] flex items-center justify-center transition cursor-pointer shrink-0"
+          >
+            Cari
+          </button>
+          <select
+            id="filterStatus"
+            class="sm:w-[190px] h-[44px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] text-[14px] text-[#162D40] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition shrink-0"
+          >
+            <option value="">Semua status</option>
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </form>
+
+        <!-- Notifikasi Inline -->
+        <div
+          id="tableAlert"
+          class="hidden w-full rounded-[8px] px-4 py-2.5 text-[13px] font-medium"
+        ></div>
+
+        <!-- Tabel -->
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[900px]">
+            <thead>
+              <tr class="bg-[#F1F5F9] text-[#64748B] text-[11px] font-semibold uppercase tracking-wide">
+                <th class="h-[40px] px-3 w-[60px]">NO.</th>
+                <th class="h-[40px] px-3 w-[230px]">NAMA KADER</th>
+                <th class="h-[40px] px-3 w-[210px]">NAMA PENGGUNA</th>
+                <th class="h-[40px] px-3 w-[220px]">PASSWORD</th>
+                <th class="h-[40px] px-3 w-[150px]">STATUS</th>
+                <th class="h-[40px] px-3 w-[210px]">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="tabelKader" class="divide-y divide-[#DCE5EF] text-[14px]">
+              <tr>
+                <td colspan="6" class="text-center py-8 text-[#64748B]">Memuat daftar akun kader...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Footer Paginasi -->
+        <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+          <p id="paginationInfo" class="text-[#64748B] text-[13px] font-normal leading-[19px]">
+            Menampilkan 0 akun
+          </p>
+          <div id="paginationControls" class="flex items-center gap-2"></div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- POP-UP MODAL: TAMBAH AKUN KADER (DENGAN ANIMASI FADE + SCALE)           -->
+  <!-- ======================================================================= -->
+  <div
+    id="modalAddBackdrop"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 bg-[#243E50]/[0.36] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200 ease-out"
+  >
+    <div
+      id="modalAddDialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalAddTitle"
+      class="w-full max-w-[520px] bg-white rounded-[18px] border border-[#E1E8F0] shadow-[0_16px_48px_rgba(13,31,46,0.18)] p-6 sm:p-[28px] flex flex-col gap-6 scale-95 opacity-0 transition-all duration-200 ease-out"
+    >
+      <!-- Header Modal -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-3">
+          <h3 id="modalAddTitle" class="text-[#233E50] text-[20px] font-semibold leading-[28px]">
+            Tambah Akun Kader
+          </h3>
+          <button
+            type="button"
+            id="btnCloseAddModal"
+            aria-label="Tutup jendela"
+            class="w-[30px] h-[30px] rounded-[8px] hover:bg-[#F7F9FB] flex items-center justify-center text-[#7C8DA3] hover:text-[#233E50] text-[26px] leading-none transition cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+        <p class="text-[#7C8DA3] text-[14px] font-normal leading-[20px]">
+          Masukkan detail akun kader baru untuk SIMPOS.
+        </p>
+      </div>
+
+      <!-- Form Modal -->
+      <form id="formAddKader" class="flex flex-col gap-[18px]">
+        <div class="flex flex-col gap-2">
+          <label for="addNama" class="text-[#233E50] text-[14px] font-medium leading-[20px]">Nama Kader</label>
+          <input
+            type="text"
+            id="addNama"
+            required
+            minlength="2"
+            placeholder="Contoh: Siti Aminah"
+            class="w-full h-[48px] px-4 bg-white rounded-[9px] border border-[#DCE5EF] text-[15px] text-[#233E50] placeholder-[#7C8DA3] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="addUsername" class="text-[#233E50] text-[14px] font-medium leading-[20px]">Nama Pengguna</label>
+          <input
+            type="text"
+            id="addUsername"
+            required
+            minlength="3"
+            autocomplete="off"
+            placeholder="Contoh: siti.aminah"
+            class="w-full h-[48px] px-4 bg-white rounded-[9px] border border-[#DCE5EF] text-[15px] text-[#233E50] placeholder-[#7C8DA3] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="addPassword" class="text-[#233E50] text-[14px] font-medium leading-[20px]">Password</label>
+          <div class="w-full h-[48px] px-4 bg-white rounded-[9px] border border-[#DCE5EF] flex items-center gap-3 focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/20 transition">
+            <input
+              type="password"
+              id="addPassword"
+              required
+              minlength="4"
+              autocomplete="new-password"
+              placeholder="Masukkan password akun"
+              class="flex-1 min-w-0 bg-transparent text-[15px] text-[#233E50] placeholder-[#7C8DA3] focus:outline-none"
+            />
+            <button
+              type="button"
+              id="btnToggleAddPassword"
+              aria-label="Tampilkan atau sembunyikan password"
+              class="text-[#64748B] hover:text-[#008080] transition cursor-pointer shrink-0 focus:outline-none"
+            >
+              <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="addStatus" class="text-[#233E50] text-[14px] font-medium leading-[20px]">Status</label>
+          <select
+            id="addStatus"
+            class="w-full h-[48px] px-4 bg-white rounded-[9px] border border-[#DCE5EF] text-[15px] text-[#233E50] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+          >
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </div>
+
+        <!-- Error Modal -->
+        <div
+          id="addModalError"
+          class="hidden w-full rounded-[8px] bg-red-50 border border-red-200 px-3.5 py-2.5 text-[13px] font-medium text-red-600"
+        ></div>
+
+        <!-- Tombol Modal -->
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            id="btnCancelAddModal"
+            class="h-[44px] px-5 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] text-[#64748B] text-[15px] font-semibold leading-[21px] transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="btnSubmitAddKader"
+            class="h-[44px] px-5 bg-[#0D9488] hover:bg-[#0B7C72] disabled:bg-slate-400 rounded-[9px] text-white text-[15px] font-semibold leading-[21px] transition cursor-pointer"
+          >
+            Simpan Akun
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- POP-UP MODAL: KONFIRMASI HAPUS AKUN (ANIMASI FADE + SCALE)              -->
+  <!-- ======================================================================= -->
+  <div
+    id="modalDeleteBackdrop"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 bg-[#243E50]/[0.36] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200 ease-out"
+  >
+    <div
+      id="modalDeleteDialog"
+      role="dialog"
+      aria-modal="true"
+      class="w-full max-w-[420px] bg-white rounded-[18px] border border-[#E1E8F0] shadow-[0_16px_48px_rgba(13,31,46,0.18)] p-6 flex flex-col gap-5 scale-95 opacity-0 transition-all duration-200 ease-out"
+    >
+      <div class="flex flex-col gap-1.5">
+        <h3 class="text-[#162D40] text-[19px] font-semibold">Hapus Akun Kader?</h3>
+        <p id="deleteConfirmText" class="text-[#64748B] text-[14px] leading-[21px]">
+          Akun yang dihapus tidak dapat dikembalikan dan tidak dapat lagi masuk ke SIMPOS.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          id="btnCancelDelete"
+          class="h-[42px] px-4 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] text-[#64748B] text-[14px] font-semibold transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="btnConfirmDelete"
+          class="h-[42px] px-5 bg-[#B42318] hover:bg-[#912018] disabled:bg-slate-400 rounded-[9px] text-white text-[14px] font-semibold transition cursor-pointer"
+        >
+          Hapus Akun
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop Gelap Bilah Kiri -->
+  <div
+    id="sidebarBackdrop"
+    class="fixed inset-0 z-40 bg-[#162D40]/[0.18] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- Bilah Kiri (Slide-out Drawer) -->
+  <aside
+    id="sidebarDrawer"
+    aria-hidden="true"
+    class="fixed top-0 left-0 z-50 h-full w-[336px] max-w-[86vw] bg-white p-6 shadow-[6px_0_24px_rgba(15,38,64,0.12)] flex flex-col gap-7 -translate-x-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-full flex items-center gap-3">
+      <h2 class="flex-1 text-[#008080] text-[22px] font-bold leading-[31.9px]">Akun Saya</h2>
+      <button
+        type="button"
+        id="btnCloseSidebar"
+        aria-label="Tutup menu Akun Saya"
+        class="w-[36px] h-[36px] bg-[#F7F9FB] hover:bg-[#EBF0F5] rounded-[8px] flex items-center justify-center text-[#64748B] text-[26px] leading-none transition cursor-pointer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="w-full pt-2 pb-1 flex items-center gap-[14px]">
+      <div class="w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden shrink-0">
+        <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+          <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+          <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+          <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+          <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+          <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+          <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+          <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+          <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+          <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0 flex flex-col gap-[3px]">
+        <p id="sidebarName" class="text-[#162D40] text-[18px] font-semibold leading-[26.1px] truncate">Admin</p>
+        <p class="text-[#64748B] text-[13px] font-medium leading-[18.85px]">SIMPOS</p>
+      </div>
+    </div>
+
+    <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+    <nav class="w-full flex flex-col gap-3">
+      <a
+        href="/pengaturan-akun"
+        class="w-full p-4 bg-[#EFFAF8] hover:bg-[#DCF3ED] rounded-[10px] flex items-center gap-3 transition"
+      >
+        <span class="flex-1 text-[#008080] text-[16px] font-semibold leading-[23.2px]">Pengaturan Akun</span>
+        <span class="text-[#008080] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </a>
+
+      <button
+        type="button"
+        id="btnLogout"
+        class="w-full p-4 bg-[#FFF3F2] hover:bg-[#FFE3E1] rounded-[10px] flex items-center gap-3 text-left transition cursor-pointer"
+      >
+        <span class="flex-1 text-[#B42318] text-[16px] font-semibold leading-[23.2px]">Keluar</span>
+        <span class="text-[#B42318] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </button>
+    </nav>
+  </aside>
+
+  <script>
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    // --- State ---
+    let allKader = [];
+    let currentPage = 1;
+    const PAGE_SIZE = 5;
+    let editingUserId = null;
+    let pendingDeleteUser = null;
+    const revealedIds = new Set();
+
+    // --- Referensi Elemen ---
+    const btnOpenSidebar = document.getElementById("btnOpenSidebar");
+    const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+    const sidebarDrawer = document.getElementById("sidebarDrawer");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarName = document.getElementById("sidebarName");
+    const btnLogout = document.getElementById("btnLogout");
+
+    const totalCountLabel = document.getElementById("totalCountLabel");
+    const formFilter = document.getElementById("formFilter");
+    const searchInput = document.getElementById("searchInput");
+    const filterStatus = document.getElementById("filterStatus");
+    const tableAlert = document.getElementById("tableAlert");
+    const tabelKader = document.getElementById("tabelKader");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const paginationControls = document.getElementById("paginationControls");
+
+    // Modal Tambah
+    const btnOpenAddModal = document.getElementById("btnOpenAddModal");
+    const modalAddBackdrop = document.getElementById("modalAddBackdrop");
+    const modalAddDialog = document.getElementById("modalAddDialog");
+    const btnCloseAddModal = document.getElementById("btnCloseAddModal");
+    const btnCancelAddModal = document.getElementById("btnCancelAddModal");
+    const formAddKader = document.getElementById("formAddKader");
+    const addNama = document.getElementById("addNama");
+    const addUsername = document.getElementById("addUsername");
+    const addPassword = document.getElementById("addPassword");
+    const btnToggleAddPassword = document.getElementById("btnToggleAddPassword");
+    const addStatus = document.getElementById("addStatus");
+    const addModalError = document.getElementById("addModalError");
+    const btnSubmitAddKader = document.getElementById("btnSubmitAddKader");
+
+    // Modal Hapus
+    const modalDeleteBackdrop = document.getElementById("modalDeleteBackdrop");
+    const modalDeleteDialog = document.getElementById("modalDeleteDialog");
+    const deleteConfirmText = document.getElementById("deleteConfirmText");
+    const btnCancelDelete = document.getElementById("btnCancelDelete");
+    const btnConfirmDelete = document.getElementById("btnConfirmDelete");
+
+    // --- Ikon SVG ---
+    const EYE_OPEN_SVG = `
+      <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>`;
+    const EYE_OFF_SVG = `
+      <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94" />
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.27" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </svg>`;
+    const CHECK_SVG = `
+      <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>`;
+    const CLOSE_SVG = `
+      <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>`;
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    function showTableAlert(message, type = "success") {
+      tableAlert.textContent = message;
+      tableAlert.className =
+        type === "error"
+          ? "w-full rounded-[8px] px-4 py-2.5 text-[13px] font-medium bg-red-50 border border-red-200 text-red-600"
+          : "w-full rounded-[8px] px-4 py-2.5 text-[13px] font-medium bg-emerald-50 border border-emerald-200 text-emerald-700";
+    }
+
+    function hideTableAlert() {
+      tableAlert.classList.add("hidden");
+    }
+
+    // --- Bilah Kiri ---
+    function openSidebar() {
+      sidebarDrawer.classList.remove("-translate-x-full");
+      sidebarDrawer.classList.add("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "false");
+      sidebarBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.add("opacity-100", "pointer-events-auto");
+    }
+
+    function closeSidebar() {
+      sidebarDrawer.classList.add("-translate-x-full");
+      sidebarDrawer.classList.remove("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "true");
+      sidebarBackdrop.classList.add("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+    }
+
+    btnOpenSidebar.addEventListener("click", openSidebar);
+    btnCloseSidebar.addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    btnLogout.addEventListener("click", async () => {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.replace("/login");
+    });
+
+    // --- Modal Pop-up Tambah Akun (Animasi Fade + Scale) ---
+    function openAddModal() {
+      formAddKader.reset();
+      addPassword.type = "password";
+      btnToggleAddPassword.innerHTML = EYE_OPEN_SVG;
+      addModalError.classList.add("hidden");
+
+      modalAddBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      modalAddBackdrop.classList.add("opacity-100", "pointer-events-auto");
+      modalAddBackdrop.setAttribute("aria-hidden", "false");
+
+      requestAnimationFrame(() => {
+        modalAddDialog.classList.remove("scale-95", "opacity-0");
+        modalAddDialog.classList.add("scale-100", "opacity-100");
+        addNama.focus();
+      });
+    }
+
+    function closeAddModal() {
+      modalAddDialog.classList.add("scale-95", "opacity-0");
+      modalAddDialog.classList.remove("scale-100", "opacity-100");
+
+      modalAddBackdrop.classList.add("opacity-0", "pointer-events-none");
+      modalAddBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+      modalAddBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    btnOpenAddModal.addEventListener("click", openAddModal);
+    btnCloseAddModal.addEventListener("click", closeAddModal);
+    btnCancelAddModal.addEventListener("click", closeAddModal);
+    modalAddBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalAddBackdrop) closeAddModal();
+    });
+
+    btnToggleAddPassword.addEventListener("click", () => {
+      const hidden = addPassword.type === "password";
+      addPassword.type = hidden ? "text" : "password";
+      btnToggleAddPassword.innerHTML = hidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+    });
+
+    // --- Modal Pop-up Konfirmasi Hapus ---
+    function openDeleteModal(user) {
+      pendingDeleteUser = user;
+      deleteConfirmText.textContent =
+        `Hapus akun "${user.nama_lengkap}" (${user.username})? Akun yang dihapus tidak dapat lagi masuk ke SIMPOS.`;
+
+      modalDeleteBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      modalDeleteBackdrop.classList.add("opacity-100", "pointer-events-auto");
+      modalDeleteBackdrop.setAttribute("aria-hidden", "false");
+
+      requestAnimationFrame(() => {
+        modalDeleteDialog.classList.remove("scale-95", "opacity-0");
+        modalDeleteDialog.classList.add("scale-100", "opacity-100");
+      });
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteUser = null;
+      modalDeleteDialog.classList.add("scale-95", "opacity-0");
+      modalDeleteDialog.classList.remove("scale-100", "opacity-100");
+
+      modalDeleteBackdrop.classList.add("opacity-0", "pointer-events-none");
+      modalDeleteBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+      modalDeleteBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    btnCancelDelete.addEventListener("click", closeDeleteModal);
+    modalDeleteBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalDeleteBackdrop) closeDeleteModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSidebar();
+        closeAddModal();
+        closeDeleteModal();
+        if (editingUserId !== null) {
+          editingUserId = null;
+          renderTable();
+        }
+      }
+    });
+
+    // --- Muat Profil Admin ---
+    async function loadUserProfile() {
+      const res = await fetch("/api/me");
+      if (res.status === 401) {
+        window.location.replace("/login");
+        return;
+      }
+      const user = await res.json();
+      if (user.role !== "admin") {
+        window.location.replace("/dashboard");
+        return;
+      }
+      sidebarName.textContent = user.nama_lengkap || "Admin";
+    }
+
+    // --- Muat Daftar Kader dari Server ---
+    async function loadKaderList(resetPage = false) {
+      if (resetPage) currentPage = 1;
+      editingUserId = null;
+
+      const params = new URLSearchParams();
+      const q = searchInput.value.trim();
+      const status = filterStatus.value;
+      if (q) params.append("q", q);
+      if (status) params.append("status", status);
+
+      try {
+        const res = await fetch(`/api/users?${params.toString()}`);
+        if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        if (res.status === 403) {
+          window.location.replace("/dashboard");
+          return;
+        }
+        allKader = await res.json();
+        totalCountLabel.textContent = `${allKader.length} akun`;
+
+        const totalPages = Math.max(1, Math.ceil(allKader.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        renderTable();
+      } catch (err) {
+        tabelKader.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-8 text-red-500">Gagal memuat daftar akun kader.</td>
+          </tr>`;
+      }
+    }
+
+    // --- Render Tabel + Mode Inline Edit ---
+    function renderTable() {
+      const total = allKader.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = allKader.slice(startIdx, startIdx + PAGE_SIZE);
+
+      if (total === 0) {
+        tabelKader.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-8 text-[#64748B]">
+              Tidak ada akun kader yang sesuai.
+            </td>
+          </tr>`;
+        paginationInfo.textContent = "Menampilkan 0 akun";
+        renderPagination(1, 1);
+        return;
+      }
+
+      tabelKader.innerHTML = pageItems
+        .map((user, idx) => {
+          const rowNum = startIdx + idx + 1;
+          const isEditing = editingUserId === user.id;
+
+          if (isEditing) {
+            return `
+              <tr data-user-id="${user.id}" class="bg-[#F7FCFB]">
+                <td class="h-[68px] px-3 text-[#64748B]">${rowNum}</td>
+                <td class="h-[68px] px-3">
+                  <input
+                    type="text"
+                    id="inlineNama"
+                    value="${escapeHtml(user.nama_lengkap)}"
+                    class="w-full h-[38px] px-2.5 bg-white rounded-[8px] border border-[#008080] text-[14px] text-[#162D40] focus:outline-none focus:ring-2 focus:ring-[#008080]/20"
+                  />
+                </td>
+                <td class="h-[68px] px-3">
+                  <input
+                    type="text"
+                    id="inlineUsername"
+                    value="${escapeHtml(user.username)}"
+                    class="w-full h-[38px] px-2.5 bg-white rounded-[8px] border border-[#C7D4E4] focus:border-[#008080] text-[14px] text-[#162D40] focus:outline-none focus:ring-2 focus:ring-[#008080]/20"
+                  />
+                </td>
+                <td class="h-[68px] px-3">
+                  <input
+                    type="text"
+                    id="inlinePassword"
+                    value="${escapeHtml(user.password || "")}"
+                    placeholder="Password baru (opsional)"
+                    class="w-full h-[38px] px-2.5 bg-white rounded-[8px] border border-[#C7D4E4] focus:border-[#008080] text-[14px] text-[#162D40] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#008080]/20"
+                  />
+                </td>
+                <td class="h-[68px] px-3">
+                  <select
+                    id="inlineStatus"
+                    class="w-full h-[38px] px-2.5 bg-white rounded-[8px] border border-[#C7D4E4] focus:border-[#008080] text-[13px] font-medium text-[#162D40] focus:outline-none focus:ring-2 focus:ring-[#008080]/20"
+                  >
+                    <option value="aktif" ${user.status === "aktif" ? "selected" : ""}>Aktif</option>
+                    <option value="nonaktif" ${user.status === "nonaktif" ? "selected" : ""}>Nonaktif</option>
+                  </select>
+                </td>
+                <td class="h-[68px] px-3">
+                  <div class="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      data-action="save-inline"
+                      data-id="${user.id}"
+                      title="Simpan perubahan"
+                      aria-label="Simpan perubahan"
+                      class="w-[40px] h-[40px] bg-[#0D9488] hover:bg-[#0B7C72] text-white rounded-[8px] flex items-center justify-center transition cursor-pointer"
+                    >
+                      ${CHECK_SVG}
+                    </button>
+                    <button
+                      type="button"
+                      data-action="cancel-inline"
+                      data-id="${user.id}"
+                      title="Batalkan perubahan"
+                      aria-label="Batalkan perubahan"
+                      class="w-[40px] h-[40px] bg-[#FFF3F2] hover:bg-[#FFE3E1] text-[#B42318] rounded-[8px] flex items-center justify-center transition cursor-pointer"
+                    >
+                      ${CLOSE_SVG}
+                    </button>
+                  </div>
+                </td>
+              </tr>`;
+          }
+
+          const isRevealed = revealedIds.has(user.id);
+          const pwdText = isRevealed
+            ? (user.password ? escapeHtml(user.password) : "<span class='text-[12px] italic'>Belum tercatat</span>")
+            : "••••••••";
+
+          const statusPill =
+            user.status === "aktif"
+              ? `<span class="px-3 py-[5px] bg-[#EFFAF8] text-[#008080] rounded-full text-[12px] font-medium leading-[17px]">Aktif</span>`
+              : `<span class="px-3 py-[5px] bg-[#F1F5F9] text-[#64748B] rounded-full text-[12px] font-medium leading-[17px]">Nonaktif</span>`;
+
+          return `
+            <tr data-user-id="${user.id}" class="hover:bg-[#F7F9FB] transition-colors">
+              <td class="h-[64px] px-3 text-[#64748B]">${rowNum}</td>
+              <td class="h-[64px] px-3 text-[#162D40] font-medium">${escapeHtml(user.nama_lengkap)}</td>
+              <td class="h-[64px] px-3 text-[#64748B]">${escapeHtml(user.username)}</td>
+              <td class="h-[64px] px-3">
+                <div class="flex items-center gap-3">
+                  <span class="${isRevealed ? "text-[14px] text-[#162D40] font-mono" : "text-[16px] text-[#64748B] tracking-wider"}">${pwdText}</span>
+                  <button
+                    type="button"
+                    data-action="toggle-pwd"
+                    data-id="${user.id}"
+                    title="${isRevealed ? "Sembunyikan password" : "Tampilkan password"}"
+                    class="text-[#64748B] hover:text-[#008080] transition cursor-pointer focus:outline-none"
+                  >
+                    ${isRevealed ? EYE_OFF_SVG : EYE_OPEN_SVG}
+                  </button>
+                </div>
+              </td>
+              <td class="h-[64px] px-3">${statusPill}</td>
+              <td class="h-[64px] px-3">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    data-action="edit-inline"
+                    data-id="${user.id}"
+                    class="w-[82px] h-[40px] bg-white hover:bg-[#EFFAF8] rounded-[8px] border border-[#DCE5EF] text-[#008080] text-[14px] font-semibold flex items-center justify-center transition cursor-pointer"
+                  >
+                    Ubah
+                  </button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${user.id}"
+                    class="w-[82px] h-[40px] bg-[#FFF3F2] hover:bg-[#FFE3E1] rounded-[8px] text-[#B42318] text-[14px] font-semibold flex items-center justify-center transition cursor-pointer"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join("");
+
+      const fromNum = startIdx + 1;
+      const toNum = Math.min(startIdx + PAGE_SIZE, total);
+      paginationInfo.textContent = `Menampilkan ${fromNum}–${toNum} dari ${total} akun`;
+      renderPagination(currentPage, totalPages);
+
+      // Fokus ke input Nama Kader saat masuk mode edit
+      if (editingUserId !== null) {
+        const inlineNama = document.getElementById("inlineNama");
+        if (inlineNama) {
+          inlineNama.focus();
+          inlineNama.select();
+        }
+      }
+    }
+
+    function renderPagination(page, totalPages) {
+      const prevDisabled = page <= 1;
+      const nextDisabled = page >= totalPages;
+
+      let html = `
+        <button
+          type="button"
+          data-page="${page - 1}"
+          ${prevDisabled ? "disabled" : ""}
+          class="h-[40px] px-4 bg-white rounded-[8px] border border-[#DCE5EF] text-[#008080] text-[14px] font-semibold transition ${
+            prevDisabled ? "opacity-55 cursor-not-allowed" : "hover:bg-[#EFFAF8] cursor-pointer"
+          }"
+        >
+          Sebelumnya
+        </button>`;
+
+      for (let p = 1; p <= totalPages; p++) {
+        const isActive = p === page;
+        html += `
+          <button
+            type="button"
+            data-page="${p}"
+            class="w-[40px] h-[40px] rounded-[8px] text-[14px] font-semibold flex items-center justify-center transition cursor-pointer ${
+              isActive
+                ? "bg-[#0D9488] text-white"
+                : "bg-white border border-[#DCE5EF] text-[#008080] hover:bg-[#EFFAF8]"
+            }"
+          >
+            ${p}
+          </button>`;
+      }
+
+      html += `
+        <button
+          type="button"
+          data-page="${page + 1}"
+          ${nextDisabled ? "disabled" : ""}
+          class="h-[40px] px-4 bg-white rounded-[8px] border border-[#DCE5EF] text-[#008080] text-[14px] font-semibold transition ${
+            nextDisabled ? "opacity-55 cursor-not-allowed" : "hover:bg-[#EFFAF8] cursor-pointer"
+          }"
+        >
+          Berikutnya
+        </button>`;
+
+      paginationControls.innerHTML = html;
+    }
+
+    paginationControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-page]");
+      if (!btn || btn.disabled) return;
+      const targetPage = Number(btn.dataset.page);
+      if (targetPage >= 1) {
+        editingUserId = null;
+        currentPage = targetPage;
+        renderTable();
+      }
+    });
+
+    // --- Event Delegasi Tabel (Toggle Password, Ubah Inline, Simpan ✓, Batal ×, Hapus) ---
+    tabelKader.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = Number(btn.dataset.id);
+
+      if (action === "toggle-pwd") {
+        if (revealedIds.has(id)) revealedIds.delete(id);
+        else revealedIds.add(id);
+        renderTable();
+      } else if (action === "edit-inline") {
+        hideTableAlert();
+        editingUserId = id;
+        renderTable();
+      } else if (action === "cancel-inline") {
+        hideTableAlert();
+        editingUserId = null;
+        renderTable();
+      } else if (action === "save-inline") {
+        await saveInlineEdit(id, btn);
+      } else if (action === "delete") {
+        const user = allKader.find((u) => u.id === id);
+        if (user) openDeleteModal(user);
+      }
+    });
+
+    // Tekan Enter di input inline untuk langsung menyimpan
+    tabelKader.addEventListener("keydown", async (e) => {
+      if (editingUserId !== null && e.key === "Enter") {
+        e.preventDefault();
+        const saveBtn = tabelKader.querySelector(`button[data-action="save-inline"]`);
+        if (saveBtn) await saveInlineEdit(editingUserId, saveBtn);
+      }
+    });
+
+    async function saveInlineEdit(userId, saveBtn) {
+      hideTableAlert();
+      const nama = document.getElementById("inlineNama")?.value.trim() || "";
+      const username = document.getElementById("inlineUsername")?.value.trim() || "";
+      const password = document.getElementById("inlinePassword")?.value || "";
+      const status = document.getElementById("inlineStatus")?.value || "aktif";
+
+      if (nama.length < 2) {
+        showTableAlert("Nama kader minimal 2 karakter.", "error");
+        return;
+      }
+      if (username.length < 3 || username.includes(" ")) {
+        showTableAlert("Nama pengguna minimal 3 karakter dan tidak boleh mengandung spasi.", "error");
+        return;
+      }
+      if (password !== "" && password.length < 4) {
+        showTableAlert("Password minimal 4 karakter.", "error");
+        return;
+      }
+
+      saveBtn.disabled = true;
+
+      try {
+        const res = await fetch(`/api/users/${userId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama_lengkap: nama,
+            username,
+            password: password || null,
+            status,
+          }),
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          const msg = Array.isArray(result.detail)
+            ? result.detail.map((d) => d.msg).join(", ")
+            : (result.detail || "Gagal menyimpan perubahan akun.");
+          showTableAlert(msg, "error");
+          return;
+        }
+
+        editingUserId = null;
+        showTableAlert(`Perubahan akun "${result.nama_lengkap}" berhasil disimpan.`, "success");
+        await loadKaderList(false);
+      } catch (err) {
+        showTableAlert("Tidak dapat terhubung ke server.", "error");
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    // --- Submit Tambah Akun Kader ---
+    formAddKader.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      addModalError.classList.add("hidden");
+
+      const nama = addNama.value.trim();
+      const username = addUsername.value.trim();
+      const password = addPassword.value;
+      const status = addStatus.value;
+
+      if (username.includes(" ")) {
+        addModalError.textContent = "Nama pengguna tidak boleh mengandung spasi.";
+        addModalError.classList.remove("hidden");
+        return;
+      }
+
+      btnSubmitAddKader.disabled = true;
+      btnSubmitAddKader.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch("/api/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama_lengkap: nama,
+            username,
+            password,
+            status,
+          }),
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          const msg = Array.isArray(result.detail)
+            ? result.detail.map((d) => d.msg).join(", ")
+            : (result.detail || "Gagal menambahkan akun kader.");
+          addModalError.textContent = msg;
+          addModalError.classList.remove("hidden");
+          return;
+        }
+
+        closeAddModal();
+        showTableAlert(`Akun kader "${result.nama_lengkap}" (${result.username}) berhasil ditambahkan.`, "success");
+        await loadKaderList(true);
+      } catch (err) {
+        addModalError.textContent = "Tidak dapat terhubung ke server.";
+        addModalError.classList.remove("hidden");
+      } finally {
+        btnSubmitAddKader.disabled = false;
+        btnSubmitAddKader.textContent = "Simpan Akun";
+      }
+    });
+
+    // --- Konfirmasi Hapus Akun ---
+    btnConfirmDelete.addEventListener("click", async () => {
+      if (!pendingDeleteUser) return;
+      const target = pendingDeleteUser;
+
+      btnConfirmDelete.disabled = true;
+      btnConfirmDelete.textContent = "Menghapus...";
+
+      try {
+        const res = await fetch(`/api/users/${target.id}`, { method: "DELETE" });
+        const result = await res.json();
+
+        if (!res.ok) {
+          closeDeleteModal();
+          showTableAlert(result.detail || "Gagal menghapus akun kader.", "error");
+          return;
+        }
+
+        revealedIds.delete(target.id);
+        closeDeleteModal();
+        showTableAlert(`Akun "${target.nama_lengkap}" berhasil dihapus.`, "success");
+        await loadKaderList(false);
+      } catch (err) {
+        closeDeleteModal();
+        showTableAlert("Tidak dapat terhubung ke server.", "error");
+      } finally {
+        btnConfirmDelete.disabled = false;
+        btnConfirmDelete.textContent = "Hapus Akun";
+      }
+    });
+
+    // --- Pencarian & Filter Status ---
+    formFilter.addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideTableAlert();
+      loadKaderList(true);
+    });
+
+    filterStatus.addEventListener("change", () => {
+      hideTableAlert();
+      loadKaderList(true);
+    });
+
+    // --- Inisialisasi ---
+    loadUserProfile();
+    loadKaderList(true);
+  </script>
+</body>
+</html>

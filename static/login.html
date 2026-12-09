@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — SIMPOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#F7F9FB] flex items-center justify-center p-4">
+
+  <div class="w-full max-w-[480px] flex flex-col items-center gap-4">
+
+    <!-- Header Card SIMPOS -->
+    <div class="w-full bg-white rounded-[18px] border border-[#DCE5EF] py-[14px] px-4 flex flex-col items-center gap-[2px] text-center">
+      <h1 class="text-[#008080] text-[36px] font-bold leading-[52.2px]">SIMPOS</h1>
+      <p class="text-[#64748B] text-[15px] font-normal leading-[21.75px]">
+        Sistem Pemantauan Tumbuh Kembang Anak
+      </p>
+    </div>
+
+    <!-- Form Card Masuk -->
+    <form id="formLogin" class="w-full bg-white rounded-[18px] border border-[#DCE5EF] p-6 sm:p-[36px] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 class="text-[#162D40] text-[28px] font-bold leading-[40.6px]">Masuk</h2>
+        <p class="text-[#64748B] text-[14px] font-normal leading-[20.3px]">
+          Masukkan nama pengguna dan kata sandi untuk melanjutkan.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-[18px]">
+        <!-- Nama pengguna -->
+        <div class="flex flex-col gap-2">
+          <label for="username" class="text-[#162D40] text-[14px] font-semibold leading-[20.3px]">
+            Nama pengguna
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            autocomplete="username"
+            placeholder="Masukkan nama pengguna"
+            class="w-full h-[48px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] text-[14px] text-[#162D40] placeholder-[#64748B] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+          />
+        </div>
+
+        <!-- Kata sandi -->
+        <div class="flex flex-col gap-2">
+          <label for="password" class="text-[#162D40] text-[14px] font-semibold leading-[20.3px]">
+            Kata sandi
+          </label>
+          <div class="w-full h-[48px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] flex items-center gap-3 focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/20 transition">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan kata sandi"
+              class="flex-1 min-w-0 bg-transparent text-[14px] text-[#162D40] placeholder-[#64748B] focus:outline-none"
+            />
+            <button
+              type="button"
+              id="togglePassword"
+              class="text-[#008080] hover:text-[#006666] text-[13px] font-semibold leading-[18.85px] shrink-0 focus:outline-none"
+            >
+              Tampilkan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pesan Error -->
+      <div
+        id="errorMessage"
+        role="alert"
+        class="hidden w-full rounded-[8px] bg-red-50 border border-red-200 px-[14px] py-2.5 text-[13px] font-medium text-red-600"
+      >
+        Nama pengguna atau kata sandi salah
+      </div>
+
+      <!-- Tombol Masuk -->
+      <button
+        type="submit"
+        id="btnSubmit"
+        class="w-full h-[48px] bg-[#008080] hover:bg-[#006B6B] disabled:bg-slate-400 rounded-[8px] text-white text-[15px] font-semibold leading-[21.75px] flex items-center justify-center transition cursor-pointer"
+      >
+        Masuk
+      </button>
+    </form>
+
+  </div>
+
+  <script>
+    const formLogin = document.getElementById("formLogin");
+    const inputUsername = document.getElementById("username");
+    const inputPassword = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const errorMessage = document.getElementById("errorMessage");
+    const btnSubmit = document.getElementById("btnSubmit");
+
+    // Toggle Tampilkan / Sembunyikan kata sandi
+    togglePassword.addEventListener("click", () => {
+      const isHidden = inputPassword.type === "password";
+      inputPassword.type = isHidden ? "text" : "password";
+      togglePassword.textContent = isHidden ? "Sembunyikan" : "Tampilkan";
+    });
+
+    // Sembunyikan pesan error ketika pengguna mulai mengetik ulang
+    [inputUsername, inputPassword].forEach((el) => {
+      el.addEventListener("input", () => {
+        errorMessage.classList.add("hidden");
+      });
+    });
+
+    // Proses login ke backend FastAPI
+    formLogin.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorMessage.classList.add("hidden");
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Memeriksa...";
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: inputUsername.value.trim(),
+            password: inputPassword.value,
+          }),
+        });
+
+        const result = await res.json();
+
+        if (!res.ok) {
+          errorMessage.textContent = result.detail || "Nama pengguna atau kata sandi salah";
+          errorMessage.classList.remove("hidden");
+          return;
+        }
+
+        // Jika cocok, arahkan ke halaman utama aplikasi
+        window.location.replace("/");
+      } catch (err) {
+        errorMessage.textContent = "Tidak dapat terhubung ke server.";
+        errorMessage.classList.remove("hidden");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Masuk";
+      }
+    });
+  </script>
+</body>
+</html>

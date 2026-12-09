@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan Akun — SIMPOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full bg-[#F7F9FB] text-[#162D40] relative overflow-x-hidden">
+
+  <!-- Tombol Avatar Pojok Kiri Atas (Pemicu Bilah Kiri) -->
+  <button
+    type="button"
+    id="btnOpenSidebar"
+    aria-label="Buka menu Akun Saya"
+    class="fixed left-[23px] top-[22px] z-30 w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden border border-[#CBE8E0] shadow-sm hover:ring-4 hover:ring-[#008080]/15 active:scale-95 transition cursor-pointer focus:outline-none"
+  >
+    <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+      <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+      <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+      <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+      <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+      <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+      <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+      <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+      <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+      <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+      <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+      <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+      <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+    </svg>
+  </button>
+
+  <!-- Kontainer Utama -->
+  <div class="w-full max-w-[1248px] mx-auto px-4 sm:px-6 xl:px-0 pt-[92px] xl:pt-[48px] pb-14 flex flex-col gap-8">
+
+    <!-- Header Card -->
+    <header class="w-full min-h-[104px] bg-white rounded-[18px] border border-[#DCE5EF] shadow-[0_2px_4px_rgba(15,38,64,0.04)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-[18px]">
+      <div class="flex flex-col gap-[1px]">
+        <h1 class="text-[#008080] text-[32px] sm:text-[36px] font-bold leading-[1.35]">SIMPOS</h1>
+        <p class="text-[#64748B] text-[15px] font-normal leading-[21.75px]">
+          Sistem Pemantauan Tumbuh Kembang Anak
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 self-start sm:self-center">
+        <a
+          href="/dashboard"
+          class="h-[44px] px-4 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] inline-flex items-center justify-center gap-2 text-[#008080] text-[14px] font-semibold leading-[20.3px] transition"
+        >
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#008080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9.5 21v-6h5v6" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <div class="h-[44px] px-5 bg-[#EFFAF8] rounded-[9px] inline-flex items-center">
+          <span class="text-[#008080] text-[14px] font-semibold leading-[20.3px]">Pengaturan Akun</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Settings Card -->
+    <main class="w-full bg-white rounded-[18px] border border-[#DCE5EF] p-6 sm:p-[36px] flex flex-col gap-6">
+
+      <!-- Tombol Kembali -->
+      <button
+        type="button"
+        id="btnKembali"
+        class="h-[40px] px-3 bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] inline-flex items-center justify-center gap-2 text-[#008080] text-[14px] font-semibold leading-[20.3px] self-start transition cursor-pointer"
+      >
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#008080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Kembali</span>
+      </button>
+
+      <!-- Judul Halaman -->
+      <div class="flex flex-col gap-1">
+        <h2 class="text-[#008080] text-[30px] sm:text-[36px] font-bold leading-[1.35]">Pengaturan Akun</h2>
+        <p id="pageSubtitle" class="text-[#64748B] text-[15px] font-normal leading-[21.75px]">
+          Kelola profil dan kata sandi akun SIMPOS.
+        </p>
+      </div>
+
+      <!-- Garis Pemisah -->
+      <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+      <!-- Dua Kartu: Profil Akun & Ubah Kata Sandi -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+
+        <!-- KARTU 1: PROFIL AKUN -->
+        <form
+          id="formProfil"
+          class="w-full min-h-[464px] p-6 bg-white rounded-[14px] border border-[#DCE5EF] flex flex-col justify-between gap-6"
+        >
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-[#162D40] text-[20px] font-semibold leading-[29px]">Profil Akun</h3>
+              <p class="text-[#64748B] text-[14px] font-normal leading-[20.3px]">
+                Perbarui nama yang ditampilkan di SIMPOS.
+              </p>
+            </div>
+
+            <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+            <div class="flex flex-col gap-[14px]">
+              <!-- Nama tampilan -->
+              <div class="flex flex-col gap-1.5">
+                <label for="inputNamaTampilan" class="text-[#162D40] text-[14px] font-medium leading-[20.3px]">
+                  Nama tampilan
+                </label>
+                <input
+                  type="text"
+                  id="inputNamaTampilan"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                  placeholder="Masukkan nama tampilan"
+                  class="w-full h-[44px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] text-[14px] text-[#162D40] placeholder-[#64748B] focus:outline-none focus:border-[#008080] focus:ring-2 focus:ring-[#008080]/20 transition"
+                />
+              </div>
+
+              <!-- Peran (Read-only) -->
+              <div class="flex flex-col gap-1.5">
+                <label for="inputPeran" class="text-[#162D40] text-[14px] font-medium leading-[20.3px]">
+                  Peran
+                </label>
+                <input
+                  type="text"
+                  id="inputPeran"
+                  readonly
+                  value="..."
+                  class="w-full h-[44px] px-[14px] bg-[#F7F9FB] rounded-[8px] border border-[#DCE5EF] text-[14px] text-[#162D40] cursor-default focus:outline-none"
+                />
+                <p class="text-[#64748B] text-[13px] font-normal leading-[18.85px]">
+                  Peran ditampilkan sebagai informasi akun.
+                </p>
+              </div>
+
+              <!-- Pesan Status Profil -->
+              <div
+                id="profileAlert"
+                class="hidden w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium"
+              ></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+            <div class="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                id="btnBatalProfil"
+                class="h-[42px] px-[18px] bg-white hover:bg-[#F7F9FB] rounded-[9px] border border-[#DCE5EF] text-[#008080] text-[14px] font-semibold leading-[20.3px] flex items-center justify-center transition cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                id="btnSimpanProfil"
+                class="h-[42px] px-[18px] bg-[#008080] hover:bg-[#006B6B] disabled:bg-slate-400 rounded-[9px] text-white text-[14px] font-semibold leading-[20.3px] flex items-center justify-center transition cursor-pointer"
+              >
+                Simpan Profil
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- KARTU 2: UBAH KATA SANDI -->
+        <form
+          id="formPassword"
+          class="w-full min-h-[464px] p-6 bg-white rounded-[14px] border border-[#DCE5EF] flex flex-col justify-between gap-6"
+        >
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-[#162D40] text-[20px] font-semibold leading-[29px]">Ubah Kata Sandi</h3>
+              <p class="text-[#64748B] text-[14px] font-normal leading-[20.3px]">
+                Masukkan kata sandi saat ini dan kata sandi baru.
+              </p>
+            </div>
+
+            <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+            <div class="flex flex-col gap-3">
+              <!-- Kata sandi saat ini -->
+              <div class="flex flex-col gap-1.5">
+                <label for="currentPassword" class="text-[#162D40] text-[14px] font-medium leading-[20.3px]">
+                  Kata sandi saat ini
+                </label>
+                <div class="w-full h-[44px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] flex items-center gap-2 focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/20 transition">
+                  <input
+                    type="password"
+                    id="currentPassword"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Masukkan kata sandi saat ini"
+                    class="flex-1 min-w-0 bg-transparent text-[14px] text-[#162D40] placeholder-[#64748B] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    data-toggle-target="currentPassword"
+                    aria-label="Tampilkan atau sembunyikan kata sandi saat ini"
+                    class="btn-toggle-pwd text-[#64748B] hover:text-[#008080] transition cursor-pointer shrink-0 focus:outline-none"
+                  >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kata sandi baru -->
+              <div class="flex flex-col gap-1.5">
+                <label for="newPassword" class="text-[#162D40] text-[14px] font-medium leading-[20.3px]">
+                  Kata sandi baru
+                </label>
+                <div class="w-full h-[44px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] flex items-center gap-2 focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/20 transition">
+                  <input
+                    type="password"
+                    id="newPassword"
+                    required
+                    minlength="4"
+                    autocomplete="new-password"
+                    placeholder="Masukkan kata sandi baru"
+                    class="flex-1 min-w-0 bg-transparent text-[14px] text-[#162D40] placeholder-[#64748B] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    data-toggle-target="newPassword"
+                    aria-label="Tampilkan atau sembunyikan kata sandi baru"
+                    class="btn-toggle-pwd text-[#64748B] hover:text-[#008080] transition cursor-pointer shrink-0 focus:outline-none"
+                  >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Konfirmasi kata sandi baru -->
+              <div class="flex flex-col gap-1.5">
+                <label for="confirmPassword" class="text-[#162D40] text-[14px] font-medium leading-[20.3px]">
+                  Konfirmasi kata sandi baru
+                </label>
+                <div class="w-full h-[44px] px-[14px] bg-white rounded-[8px] border border-[#DCE5EF] flex items-center gap-2 focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/20 transition">
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    required
+                    minlength="4"
+                    autocomplete="new-password"
+                    placeholder="Ulangi kata sandi baru"
+                    class="flex-1 min-w-0 bg-transparent text-[14px] text-[#162D40] placeholder-[#64748B] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    data-toggle-target="confirmPassword"
+                    aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi"
+                    class="btn-toggle-pwd text-[#64748B] hover:text-[#008080] transition cursor-pointer shrink-0 focus:outline-none"
+                  >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pesan Status Kata Sandi -->
+              <div
+                id="passwordAlert"
+                class="hidden w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium"
+              ></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+            <div class="flex items-center justify-end gap-2.5">
+              <button
+                type="submit"
+                id="btnSimpanPassword"
+                class="h-[42px] px-[18px] bg-[#008080] hover:bg-[#006B6B] disabled:bg-slate-400 rounded-[9px] text-white text-[14px] font-semibold leading-[20.3px] flex items-center justify-center transition cursor-pointer"
+              >
+                Simpan Kata Sandi
+              </button>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Backdrop Gelap Bilah Kiri -->
+  <div
+    id="sidebarBackdrop"
+    class="fixed inset-0 z-40 bg-[#162D40]/[0.18] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- Bilah Kiri (Slide-out Drawer) -->
+  <aside
+    id="sidebarDrawer"
+    aria-hidden="true"
+    class="fixed top-0 left-0 z-50 h-full w-[336px] max-w-[86vw] bg-white p-6 shadow-[6px_0_24px_rgba(15,38,64,0.12)] flex flex-col gap-7 -translate-x-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-full flex items-center gap-3">
+      <h2 class="flex-1 text-[#008080] text-[22px] font-bold leading-[31.9px]">Akun Saya</h2>
+      <button
+        type="button"
+        id="btnCloseSidebar"
+        aria-label="Tutup menu Akun Saya"
+        class="w-[36px] h-[36px] bg-[#F7F9FB] hover:bg-[#EBF0F5] rounded-[8px] flex items-center justify-center text-[#64748B] text-[26px] leading-none transition cursor-pointer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="w-full pt-2 pb-1 flex items-center gap-[14px]">
+      <div class="w-[52px] h-[52px] rounded-full bg-[#DCF3ED] overflow-hidden shrink-0">
+        <svg viewBox="0 0 52 52" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="26" fill="#DCF3ED" />
+          <path d="M13.5 23C13.5 13 18.5 7 26 7C33.5 7 38.5 13 38.5 23L39.5 34H12.5L13.5 23Z" fill="#3D2B26" />
+          <path d="M7.5 52C7.5 42.5 15.5 37 26 37C36.5 37 44.5 42.5 44.5 52H7.5Z" fill="#238C88" />
+          <polygon points="18,37 26,44 21,45 16,39" fill="#62B8AD" />
+          <polygon points="34,37 26,44 31,45 36,39" fill="#62B8AD" />
+          <rect x="21.5" y="31" width="9" height="9" rx="4" fill="#D49A72" />
+          <path d="M21.5 32.5C23.5 34.5 28.5 34.5 30.5 32.5V35.5C28.5 37 23.5 37 21.5 35.5V32.5Z" fill="#BD805C" />
+          <ellipse cx="16" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <ellipse cx="36" cy="24.5" rx="2.3" ry="3.2" fill="#D49A72" />
+          <path d="M16.6 22C16.6 15.5 20.5 12 26 12C31.5 12 35.4 15.5 35.4 22C35.4 29 31.3 35 26 35C20.7 35 16.6 29 16.6 22Z" fill="#DCA47C" />
+          <path d="M15.8 20.5C16.5 13.8 20.5 10.5 26.5 10.5C32 10.5 35.5 13.8 36.2 20.5C33.5 16.5 30.2 15.2 26.5 15.2C22.2 15.2 18.8 16.8 15.8 20.5Z" fill="#3D2B26" />
+          <path d="M19.5 21C20.7 20.4 22.3 20.4 23.3 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <path d="M28.7 21C29.7 20.4 31.3 20.4 32.5 21" stroke="#594035" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <ellipse cx="21.4" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <ellipse cx="30.6" cy="23.8" rx="1.2" ry="1.4" fill="#3D2B26" />
+          <path d="M26 24.5L25.4 27.1H26.7" stroke="#B87855" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M23 29.8C24.5 31.2 27.5 31.2 29 29.8" stroke="#874A3D" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0 flex flex-col gap-[3px]">
+        <p id="sidebarName" class="text-[#162D40] text-[18px] font-semibold leading-[26.1px] truncate">...</p>
+        <p class="text-[#64748B] text-[13px] font-medium leading-[18.85px]">SIMPOS</p>
+      </div>
+    </div>
+
+    <div class="w-full h-[1px] bg-[#DCE5EF]"></div>
+
+    <nav class="w-full flex flex-col gap-3">
+      <a
+        href="/pengaturan-akun"
+        class="w-full p-4 bg-[#EFFAF8] hover:bg-[#DCF3ED] rounded-[10px] flex items-center gap-3 transition"
+      >
+        <span class="flex-1 text-[#008080] text-[16px] font-semibold leading-[23.2px]">Pengaturan Akun</span>
+        <span class="text-[#008080] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </a>
+
+      <button
+        type="button"
+        id="btnLogout"
+        class="w-full p-4 bg-[#FFF3F2] hover:bg-[#FFE3E1] rounded-[10px] flex items-center gap-3 text-left transition cursor-pointer"
+      >
+        <span class="flex-1 text-[#B42318] text-[16px] font-semibold leading-[23.2px]">Keluar</span>
+        <span class="text-[#B42318] text-[24px] font-normal leading-none">&rsaquo;</span>
+      </button>
+    </nav>
+  </aside>
+
+  <script>
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    // --- State ---
+    let currentUser = null;
+
+    // --- Referensi Elemen ---
+    const btnOpenSidebar = document.getElementById("btnOpenSidebar");
+    const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+    const sidebarDrawer = document.getElementById("sidebarDrawer");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarName = document.getElementById("sidebarName");
+    const btnLogout = document.getElementById("btnLogout");
+
+    const btnKembali = document.getElementById("btnKembali");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+
+    const formProfil = document.getElementById("formProfil");
+    const inputNamaTampilan = document.getElementById("inputNamaTampilan");
+    const inputPeran = document.getElementById("inputPeran");
+    const profileAlert = document.getElementById("profileAlert");
+    const btnBatalProfil = document.getElementById("btnBatalProfil");
+    const btnSimpanProfil = document.getElementById("btnSimpanProfil");
+
+    const formPassword = document.getElementById("formPassword");
+    const currentPassword = document.getElementById("currentPassword");
+    const newPassword = document.getElementById("newPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const passwordAlert = document.getElementById("passwordAlert");
+    const btnSimpanPassword = document.getElementById("btnSimpanPassword");
+
+    const EYE_OPEN_SVG = `
+      <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>`;
+    const EYE_OFF_SVG = `
+      <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94" />
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.27" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </svg>`;
+
+    function showAlert(el, message, type = "success") {
+      el.textContent = message;
+      el.className =
+        type === "error"
+          ? "w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium bg-red-50 border border-red-200 text-red-600"
+          : "w-full rounded-[8px] px-3.5 py-2.5 text-[13px] font-medium bg-emerald-50 border border-emerald-200 text-emerald-700";
+    }
+
+    function hideAlert(el) {
+      el.classList.add("hidden");
+    }
+
+    // --- Bilah Kiri ---
+    function openSidebar() {
+      sidebarDrawer.classList.remove("-translate-x-full");
+      sidebarDrawer.classList.add("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "false");
+      sidebarBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.add("opacity-100", "pointer-events-auto");
+    }
+
+    function closeSidebar() {
+      sidebarDrawer.classList.add("-translate-x-full");
+      sidebarDrawer.classList.remove("translate-x-0");
+      sidebarDrawer.setAttribute("aria-hidden", "true");
+      sidebarBackdrop.classList.add("opacity-0", "pointer-events-none");
+      sidebarBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+    }
+
+    btnOpenSidebar.addEventListener("click", openSidebar);
+    btnCloseSidebar.addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSidebar();
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.replace("/login");
+    });
+
+    // --- Tombol Kembali (ke halaman asal di dalam SIMPOS, fallback ke Dashboard) ---
+    btnKembali.addEventListener("click", () => {
+      if (
+        document.referrer &&
+        document.referrer.startsWith(window.location.origin) &&
+        !document.referrer.endsWith("/pengaturan-akun") &&
+        !document.referrer.endsWith("/login")
+      ) {
+        window.location.href = document.referrer;
+      } else {
+        window.location.href = "/dashboard";
+      }
+    });
+
+    // --- Toggle Tampilkan / Sembunyikan Password ---
+    document.querySelectorAll(".btn-toggle-pwd").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.toggleTarget);
+        if (!input) return;
+        const hidden = input.type === "password";
+        input.type = hidden ? "text" : "password";
+        btn.innerHTML = hidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      });
+    });
+
+    // --- Muat Informasi Akun Per User ---
+    async function loadUserProfile() {
+      try {
+        const res = await fetch("/api/me");
+        if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+        currentUser = await res.json();
+
+        const isAdmin = currentUser.role === "admin";
+        const roleLabel = isAdmin ? "Admin" : "Kader";
+        const displayName = currentUser.nama_lengkap || (isAdmin ? "Admin" : currentUser.username);
+
+        pageSubtitle.textContent = `Kelola profil dan kata sandi akun ${roleLabel} SIMPOS.`;
+        inputNamaTampilan.value = displayName;
+        inputPeran.value = roleLabel;
+        sidebarName.textContent = displayName;
+      } catch (err) {
+        showAlert(profileAlert, "Gagal memuat data akun.", "error");
+      }
+    }
+
+    // --- Form Profil Akun ---
+    inputNamaTampilan.addEventListener("input", () => hideAlert(profileAlert));
+
+    btnBatalProfil.addEventListener("click", () => {
+      hideAlert(profileAlert);
+      if (currentUser) {
+        const isAdmin = currentUser.role === "admin";
+        inputNamaTampilan.value = currentUser.nama_lengkap || (isAdmin ? "Admin" : currentUser.username);
+      }
+    });
+
+    formProfil.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(profileAlert);
+
+      const namaBaru = inputNamaTampilan.value.trim();
+      if (namaBaru.length < 2) {
+        showAlert(profileAlert, "Nama tampilan minimal 2 karakter.", "error");
+        return;
+      }
+
+      btnSimpanProfil.disabled = true;
+      btnSimpanProfil.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch("/api/me/profile", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nama_lengkap: namaBaru }),
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          const msg = Array.isArray(result.detail)
+            ? result.detail.map((d) => d.msg).join(", ")
+            : (result.detail || "Gagal menyimpan profil.");
+          showAlert(profileAlert, msg, "error");
+          return;
+        }
+
+        currentUser.nama_lengkap = result.nama_lengkap;
+        inputNamaTampilan.value = result.nama_lengkap;
+        sidebarName.textContent = result.nama_lengkap;
+        showAlert(profileAlert, "Profil berhasil diperbarui.", "success");
+      } catch (err) {
+        showAlert(profileAlert, "Tidak dapat terhubung ke server.", "error");
+      } finally {
+        btnSimpanProfil.disabled = false;
+        btnSimpanProfil.textContent = "Simpan Profil";
+      }
+    });
+
+    // --- Form Ubah Kata Sandi ---
+    [currentPassword, newPassword, confirmPassword].forEach((el) =>
+      el.addEventListener("input", () => hideAlert(passwordAlert))
+    );
+
+    formPassword.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(passwordAlert);
+
+      if (newPassword.value.length < 4) {
+        showAlert(passwordAlert, "Kata sandi baru minimal 4 karakter.", "error");
+        return;
+      }
+
+      if (newPassword.value !== confirmPassword.value) {
+        showAlert(passwordAlert, "Konfirmasi kata sandi baru tidak cocok.", "error");
+        return;
+      }
+
+      btnSimpanPassword.disabled = true;
+      btnSimpanPassword.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch("/api/me/password", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            current_password: currentPassword.value,
+            new_password: newPassword.value,
+            confirm_password: confirmPassword.value,
+          }),
+        });
+        const result = await res.json();
+
+        if (!res.ok) {
+          const msg = Array.isArray(result.detail)
+            ? result.detail.map((d) => d.msg).join(", ")
+            : (result.detail || "Gagal mengubah kata sandi.");
+          showAlert(passwordAlert, msg, "error");
+          return;
+        }
+
+        formPassword.reset();
+        [currentPassword, newPassword, confirmPassword].forEach((el) => (el.type = "password"));
+        document.querySelectorAll(".btn-toggle-pwd").forEach((b) => (b.innerHTML = EYE_OPEN_SVG));
+        showAlert(passwordAlert, "Kata sandi berhasil diperbarui.", "success");
+      } catch (err) {
+        showAlert(passwordAlert, "Tidak dapat terhubung ke server.", "error");
+      } finally {
+        btnSimpanPassword.disabled = false;
+        btnSimpanPassword.textContent = "Simpan Kata Sandi";
+      }
+    });
+
+    loadUserProfile();
+  </script>
+</body>
+</html>
