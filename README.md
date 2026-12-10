@@ -6,7 +6,7 @@
 
 ## Fitur Utama
 
-* **Klasifikasi Status Gizi (*Machine Learning*):** Memprediksi status gizi balita (TB/U) menggunakan model *Random Forest* yang telah dioptimalkan ke format ringan (`rf_stunting_model.json.gz`) sehingga dapat berjalan cepat di lingkungan *serverless* tanpa ketergantungan pustaka ML berat.
+* **Klasifikasi Status Gizi (*Machine Learning*):** Memprediksi status gizi balita (TB/U) menggunakan model *Random Forest* yang telah dioptimalkan
 * **Implikasi Lanjutan & Saran Medis (Gemini AI):** Menghasilkan ringkasan klinis, tingkat prioritas (*Rutin*, *Perlu Pemantauan*, *Segera Rujuk*), tindak lanjut kader/orang tua, saran gizi harian, dan tanda bahaya berbasis pedoman **Permenkes No. 2 Tahun 2020** dan **KIA Kemenkes RI**. Hasil rekomendasi tersimpan otomatis di database.
 * **Grafik Pertumbuhan KIA Interaktif:** Visualisasi kurva pertumbuhan tinggi/panjang badan balita berdasarkan jenis kelamin dan usia menggunakan Chart.js.
 * **Manajemen Data Balita & Riwayat Pemeriksaan:** Pencatatan profil anak, riwayat pengukuran berkala, serta akses cepat ke saran AI yang telah tersimpan.
