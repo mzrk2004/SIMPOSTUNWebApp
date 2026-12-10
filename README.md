@@ -1,6 +1,6 @@
-# SIMPOS — Sistem Pemantauan Tumbuh Kembang Anak
+# SIMPOSTUN — Sistem Screening Stunting pada Balita
 
-**SIMPOS** adalah aplikasi web berbasis *Machine Learning* dan *Artificial Intelligence* yang dirancang untuk membantu kader Posyandu dan tenaga kesehatan dalam memantau tumbuh kembang balita (usia 0–60 bulan), mendeteksi dini risiko *stunting*, serta memberikan rekomendasi medis lanjutan secara cepat dan terstruktur.
+**SIMPOSTUN** adalah aplikasi web berbasis *Machine Learning* dan *Artificial Intelligence* yang dirancang untuk membantu kader Posyandu dan tenaga kesehatan dalam memantau tumbuh kembang balita (usia 0–60 bulan), mendeteksi dini risiko *stunting*, serta memberikan rekomendasi medis lanjutan secara cepat dan terstruktur.
 
 ## Fitur Utama
 
